@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulnerability Scanner - Project 237</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#1a1a1a; --text:#3d3d3d; --muted:#6b7280; --line:#e2e2e2; --bg:#fafafa; --card:#ffffff; --accent:#d14124; --accent-dk:#a6331a;
+          --high:#b3261e; --medium:#9a6700; --low:#1b7a4b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f2f2f2; --text:#d4d4d4; --muted:#9aa0a6; --line:#34363a; --bg:#141516; --card:#1d1f21; --accent:#ee6a4c; --accent-dk:#ee6a4c;
+            --high:#ff8a80; --medium:#f0c35a; --low:#6fd39b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: Calibri, "Segoe UI", system-ui, sans-serif; font-size:16px; line-height:1.45; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 14px; margin-bottom: 22px; }
+  .eyebrow { color:var(--accent-dk); font-weight:700; letter-spacing:.08em; font-size:12px; text-transform:uppercase; }
+  h1 { font-family: "Bookman Old Style", Georgia, serif; color:var(--ink); font-size:28px; margin:4px 0 4px; }
+  h2 { font-family: "Bookman Old Style", Georgia, serif; color:var(--ink); font-size:19px; margin:0 0 12px; }
+  .sub { color:var(--muted); margin:0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+  label { display:block; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .hint { color:var(--muted); font-size:14px; margin:6px 0 0; }
+  input[type=file] { width:100%; padding:14px; border:1.5px dashed var(--muted); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; }
+  textarea { width:100%; min-height:132px; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink);
+             font-family: Consolas, "Courier New", monospace; font-size:13px; resize:vertical; }
+  select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:4px; background:var(--card); color:var(--ink); }
+  .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:16px; }
+  button, .btn { font:inherit; font-weight:700; padding:10px 22px; border-radius:4px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--ink); border-color:var(--ink); font-weight:400; padding:8px 14px; }
+  button:focus-visible, .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .error { border-left:4px solid var(--high); padding:12px 16px; background:var(--card); border-radius:4px; margin-bottom:18px; color:var(--ink); }
+  .verdict { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .badge { font-family:"Bookman Old Style", Georgia, serif; font-size:26px; font-weight:700; padding:6px 20px; border-radius:4px; border:2px solid currentColor; }
+  .badge.FAIL { color:var(--high); } .badge.PASS { color:var(--low); }
+  .counts { display:flex; gap:26px; flex-wrap:wrap; margin-left:auto; }
+  .counts div b { display:block; font-size:24px; color:var(--ink); font-family:"Bookman Old Style", Georgia, serif; }
+  .counts div span { color:var(--muted); font-size:13px; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:15px; min-width:700px; }
+  th { text-align:left; color:var(--muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:8px 10px; border-bottom:1px solid var(--line); }
+  td { padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.num { font-variant-numeric: tabular-nums; font-weight:700; color:var(--ink); white-space:nowrap; }
+  td.file { font-family: Consolas, "Courier New", monospace; font-size:13px; color:var(--ink); min-width:230px; overflow-wrap:anywhere; }
+  .lvl { font-weight:700; white-space:nowrap; } .lvl::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:currentColor; margin-right:7px; }
+  .lvl.HIGH { color:var(--high); } .lvl.MEDIUM { color:var(--medium); } .lvl.LOW { color:var(--low); }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin-top:6px; width:90px; } .bar i { display:block; height:6px; border-radius:3px; background:var(--muted); }
+  .flag { font-size:12px; font-weight:700; color:var(--high); border:1px solid currentColor; border-radius:3px; padding:1px 6px; margin-left:6px; white-space:nowrap; }
+  .facts { display:flex; gap:28px; flex-wrap:wrap; } .facts div b { display:block; font-size:20px; color:var(--ink); } .facts div span { color:var(--muted); font-size:13px; }
+  .note { color:var(--muted); font-size:14px; margin:12px 0 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size:13px; background:var(--bg); padding:1px 5px; border-radius:3px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .counts { margin-left:0; } h1 { font-size:23px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Project 237 &middot; Web version</div>
+    <h1>Software Vulnerability Scanner</h1>
+    <p class="sub">Machine-learning risk scores for Java source code. Upload files or paste code, then scan.</p>
+  </header>
+
+  {% if error %}<div class="error" role="alert"><b>Could not scan.</b> {{ error }}</div>{% endif %}
+
+  {% if summary %}
+  <section class="card" aria-label="Scan result">
+    <div class="verdict">
+      <span class="badge {{ summary.status }}">{{ summary.status }}</span>
+      <div>
+        <b style="color:var(--ink)">{{ summary.flagged }} of {{ summary.files_scanned }} file{{ '' if summary.files_scanned == 1 else 's' }} flagged (threshold {{ summary.threshold }}){% if summary.review %}, {{ summary.review }} to review{% endif %}</b>
+        <div class="hint" style="margin:0">Model: {{ summary.model }}</div>
+      </div>
+      <div class="counts">
+        <div><b>{{ summary.high }}</b><span>HIGH</span></div>
+        <div><b>{{ summary.medium }}</b><span>MEDIUM</span></div>
+        <div><b>{{ summary.low }}</b><span>LOW</span></div>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Risk</th><th>Level</th><th>File</th><th>Lines</th><th>Where and how to fix</th></tr></thead>
+        <tbody>
+        {% for r in summary.results %}
+          <tr>
+            <td class="num">{{ '%.3f'|format(r.risk) }}<div class="bar" aria-hidden="true"><i style="width:{{ (r.risk * 100)|round|int }}%"></i></div></td>
+            <td><span class="lvl {{ r.level }}">{{ r.level }}</span>{% if r.flagged %}<span class="flag">flagged</span>{% elif r.review %}<span class="flag">review</span>{% endif %}</td>
+            <td class="file">{{ r.file }}</td>
+            <td>{{ r.lines }}</td>
+            <td>{% if r.findings %}{% for h in r.findings[:3] %}<div><b>Line {{ h.line }}:</b> {{ h.finding }}<br><span class="hint" style="margin:0">Fix: {{ h.fix }}</span></div>{% endfor %}{% else %}{{ r.signals|join(', ') if r.signals else '-' }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="row">
+      <a class="btn ghost" id="dl" href="#" download="scan_report.json">Download report (JSON)</a>
+      <a class="btn ghost" href="/">New scan</a>
+    </div>
+    <p class="note">A risk score is a prediction, not proof. Flagged files need a human security review, and a LOW file can still be vulnerable.</p>
+    <script type="application/json" id="report">{{ summary|tojson }}</script>
+    <script>
+      (function () {
+        var data = document.getElementById("report").textContent;
+        var blob = new Blob([JSON.stringify(JSON.parse(data), null, 2)], { type: "application/json" });
+        document.getElementById("dl").href = URL.createObjectURL(blob);
+      })();
+    </script>
+  </section>
+  {% endif %}
+
+  <form class="card" method="post" action="/scan" enctype="multipart/form-data">
+    <h2>{{ 'Scan again' if summary else 'Scan Java code' }}</h2>
+    <div class="grid">
+      <div>
+        <label for="files">Upload files</label>
+        <input id="files" type="file" name="files" multiple accept=".java,.zip">
+        <p class="hint">One or more <code>.java</code> files, or a <code>.zip</code> of a project folder. Up to 8 MB.</p>
+      </div>
+      <div>
+        <label for="code">Or paste Java code</label>
+        <textarea id="code" name="code" spellcheck="false" placeholder="public class Example { ... }">{{ pasted }}</textarea>
+      </div>
+    </div>
+    <div class="row">
+      <button type="submit">Scan</button>
+      <label for="threshold" style="margin:0;font-weight:400">Fail threshold
+        <select id="threshold" name="threshold">
+          {% for t in thresholds %}<option value="{{ t }}" {{ 'selected' if t == threshold else '' }}>{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+      <span class="hint" style="margin:0">HIGH is 0.75 or more, MEDIUM is 0.40 or more, otherwise LOW.</span>
+    </div>
+  </form>
+
+  {% if about %}
+  <section class="card" aria-label="About the model">
+    <h2>About the model</h2>
+    <div class="facts">
+      <div><b>{{ about.model }}</b><span>classifier</span></div>
+      <div><b>{{ about.accuracy }}%</b><span>accuracy on {{ about.test_files }} held-out files</span></div>
+      <div><b>{{ about.precision }}%</b><span>precision</span></div>
+      <div><b>{{ about.recall }}%</b><span>recall</span></div>
+      <div><b>{{ about.f1 }}%</b><span>F1 score</span></div>
+    </div>
+    <p class="note">Trained on {{ about.train_files }} OWASP Benchmark v1.2 Java test cases. It scans Java only. On a vulnerability type it was not trained on, accuracy
+      falls to about {{ about.unseen_accuracy }}%, and it has not been measured on real projects yet. Uploaded code is scored in memory and is not saved.</p>
+    <p class="note">Other tools can call the same scan: <code>POST /api/scan</code> with files or JSON. The command-line version (<code>devsecops_scan.py</code>) gives identical scores.</p>
+  </section>
+  {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+{
+  "status": "FAIL",
+  "threshold": 0.5,
+  "model": "SVM (RBF)",
+  "strict": false,
+  "files_scanned": 10,
+  "flagged": 4,
+  "review": 0,
+  "high": 4,
+  "medium": 0,
+  "low": 6,
+  "results": [
+    {
+      "file": "demo_heldout/BenchmarkTest00810.java",
+      "risk": 1.0,
+      "level": "HIGH",
+      "flagged": true,
+      "review": false,
+      "signals": [
+        "writes to HTTP response"
+      ],
+      "lines": 39,
+      "findings": [
+        {
+          "line": 74,
+          "finding": "untrusted input reaches HTML response",
+          "fix": "Encode output first: ESAPI.encoder().encodeForHTML(value) or HtmlUtils.htmlEscape(value).",
+          "severity": "HIGH",
+          "cwe": "CWE-79",
+          "type": "xss",
+          "origins": [
+            [
+              "demo_heldout/BenchmarkTest00810.java",
+              38
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest01889.java",
+      "risk": 1.0,
+      "level": "HIGH",
+      "flagged": true,
+      "review": false,
+      "signals": [
+        "SQL execution call",
+        "writes to HTTP response"
+      ],
+      "lines": 51,
+      "findings": [
+        {
+          "line": 73,
+          "finding": "untrusted input reaches SQL query (sql)",
+          "fix": "Use a PreparedStatement (or JPA parameters) with ? placeholders; never join input into SQL text.",
+          "severity": "HIGH",
+          "cwe": "CWE-89",
+          "type": "sql",
+          "origins": [
+            [
+              "demo_heldout/BenchmarkTest01889.java",
+              49
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest01642.java",
+      "risk": 0.999,
+      "level": "HIGH",
+      "flagged": true,
+      "review": false,
+      "signals": [
+        "file access built in code",
+        "writes to HTTP response"
+      ],
+      "lines": 61,
+      "findings": [
+        {
+          "line": 73,
+          "finding": "untrusted input reaches file path",
+          "fix": "Do not build paths from input; keep only the file name and check getCanonicalPath() stays in a safe folder.",
+          "severity": "HIGH",
+          "cwe": "CWE-22",
+          "type": "path",
+          "origins": [
+            [
+              "demo_heldout/BenchmarkTest01642.java",
+              38
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest00057.java",
+      "risk": 0.988,
+      "level": "HIGH",
+      "flagged": true,
+      "review": false,
+      "signals": [
+        "DES cipher",
+        "file access built in code",
+        "writes to HTTP response"
+      ],
+      "lines": 93,
+      "findings": [
+        {
+          "line": 84,
+          "finding": "weak cipher DES/CBC/PKCS5Padding",
+          "fix": "Use AES/GCM/NoPadding with a 256-bit key.",
+          "severity": "MEDIUM",
+          "cwe": "CWE-327",
+          "type": "cipher",
+          "origins": []
+        }
+      ]
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest02252.java",
+      "risk": 0.002,
+      "level": "LOW",
+      "flagged": false,
+      "review": false,
+      "signals": [
+        "OS command execution",
+        "file access built in code",
+        "writes to HTTP response"
+      ],
+      "lines": 55,
+      "findings": []
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest01532.java",
+      "risk": 0.001,
+      "level": "LOW",
+      "flagged": false,
+      "review": false,
+      "signals": [
+        "OS command execution",
+        "file access built in code",
+        "writes to HTTP response"
+      ],
+      "lines": 45,
+      "findings": []
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest02481.java",
+      "risk": 0.001,
+      "level": "LOW",
+      "flagged": false,
+      "review": false,
+      "signals": [
+        "writes to HTTP response"
+      ],
+      "lines": 33,
+      "findings": []
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest02033.java",
+      "risk": 0.001,
+      "level": "LOW",
+      "flagged": false,
+      "review": false,
+      "signals": [
+        "file access built in code",
+        "writes to HTTP response"
+      ],
+      "lines": 62,
+      "findings": []
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest02010.java",
+      "risk": 0.001,
+      "level": "LOW",
+      "flagged": false,
+      "review": false,
+      "signals": [
+        "writes to HTTP response",
+        "stores value in session"
+      ],
+      "lines": 83,
+      "findings": []
+    },
+    {
+      "file": "demo_heldout/BenchmarkTest02667.java",
+      "risk": 0.0,
+      "level": "LOW",
+      "flagged": false,
+      "review": false,
+      "signals": [
+        "file access built in code",
+        "writes to HTTP response"
+      ],
+      "lines": 50,
+      "findings": []
+    }
+  ]
+}

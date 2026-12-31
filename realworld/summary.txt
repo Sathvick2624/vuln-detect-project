@@ -1,0 +1,27 @@
+                                                                               results_v3.json         results_v4.json
+dev_gson: flagged / files                                                               0 / 88                  0 / 88
+dev_commons-lang: flagged / files                                                      3 / 264                 1 / 264
+dev_commons-io: flagged / files                                                        1 / 278                 0 / 278
+test_commons-text: flagged / files                                                     1 / 113                 0 / 113
+test_spring-petclinic: flagged / files                                                  0 / 30                  0 / 30
+test_commons-codec: flagged / files                                                     1 / 90                  0 / 90
+test_commons-collections: flagged / files                                              1 / 367                 1 / 367
+test_jhipster-sample-app: flagged / files                                               0 / 86                  1 / 86
+CLEAN held-out: files flagged                                                          3 / 686                 2 / 686
+CLEAN held-out: false alarms per 1,000 files                                               4.4                     2.9
+java-sec-code (in-scope types): vulnerable endpoints detected                      2 / 26 (8%)           12 / 26 (46%)
+java-sec-code (in-scope types): secure endpoints wrongly flagged                        1 / 29                 10 / 29
+java-sec-code (in-scope types): precision                                                  67%                     55%
+java-sec-code (all types): vulnerable endpoints detected                           2 / 34 (6%)           12 / 34 (35%)
+java-sec-code (all types): secure endpoints wrongly flagged                             1 / 31                 10 / 31
+java-sec-code (all types): precision                                                       67%                     55%
+VulnerableApp [dev] (in-scope types): vulnerable endpoints detected               8 / 75 (11%)           49 / 75 (65%)
+VulnerableApp [dev] (in-scope types): secure endpoints wrongly flagged                  5 / 41                 12 / 41
+VulnerableApp [dev] (in-scope types): precision                                            62%                     80%
+VulnerableApp [dev] (all types): vulnerable endpoints detected                   10 / 141 (7%)          59 / 141 (42%)
+VulnerableApp [dev] (all types): secure endpoints wrongly flagged                       6 / 57                 15 / 57
+VulnerableApp [dev] (all types): precision                                                 62%                     80%
+Vul4J (in-scope CWEs): vulnerable version flagged                                  2 / 26 (8%)            8 / 26 (31%)
+Vul4J (in-scope CWEs): flagged before AND passes after fix                              0 / 26                  4 / 26
+Vul4J (all CVEs): vulnerable version flagged                                      6 / 104 (6%)          15 / 104 (14%)
+Vul4J (all CVEs): flagged before AND passes after fix                                  1 / 104                 5 / 104

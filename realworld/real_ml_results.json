@@ -1,0 +1,5 @@
+{"train": "Project KB fix commits, 1826 files (913 before/after pairs), 125 repositories; grouped 5-fold CV by repository",
+ "test": "Vul4J, 264 files (132 pairs), 68 CVEs, no shared repository or CVE",
+ "LogReg+TFIDF": {"cv_auc": 0.544, "cv_pair_acc": 0.565, "vul4j_auc": 0.532, "vul4j_pair_acc": 0.636},
+ "GradBoost numeric": {"cv_auc": 0.548, "cv_pair_acc": 0.203, "vul4j_auc": 0.523, "vul4j_pair_acc": 0.189},
+ "conclusion": "File-level ML cannot separate vulnerable from fixed versions of real files (AUC ~0.53, near chance), matching PrimeVul (Ding et al., 2024). The parser-based detector makes the decision; the ML score is shown for prioritisation only."}

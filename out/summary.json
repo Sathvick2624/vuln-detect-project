@@ -1,0 +1,343 @@
+{
+  "test_cases": 2740,
+  "vulnerable": 1415,
+  "safe": 1325,
+  "categories": 11,
+  "pattern_features": 48,
+  "size_features": 3,
+  "tfidf_features": 425,
+  "total_features": 482,
+  "per_category": {
+    "cmdi": {
+      "count": 251,
+      "vulnerable": 126
+    },
+    "crypto": {
+      "count": 246,
+      "vulnerable": 130
+    },
+    "hash": {
+      "count": 236,
+      "vulnerable": 129
+    },
+    "ldapi": {
+      "count": 59,
+      "vulnerable": 27
+    },
+    "pathtraver": {
+      "count": 268,
+      "vulnerable": 133
+    },
+    "securecookie": {
+      "count": 67,
+      "vulnerable": 36
+    },
+    "sqli": {
+      "count": 504,
+      "vulnerable": 272
+    },
+    "trustbound": {
+      "count": 126,
+      "vulnerable": 83
+    },
+    "weakrand": {
+      "count": 493,
+      "vulnerable": 218
+    },
+    "xpathi": {
+      "count": 35,
+      "vulnerable": 15
+    },
+    "xss": {
+      "count": 455,
+      "vulnerable": 246
+    }
+  },
+  "feature_prevalence": [
+    {
+      "feature": "src_getParameter",
+      "present_in_vulnerable_pct": 11.3,
+      "present_in_safe_pct": 9.1
+    },
+    {
+      "feature": "src_getParameterValues",
+      "present_in_vulnerable_pct": 20.4,
+      "present_in_safe_pct": 16.8
+    },
+    {
+      "feature": "src_getHeader",
+      "present_in_vulnerable_pct": 23.5,
+      "present_in_safe_pct": 24.5
+    },
+    {
+      "feature": "src_getCookies",
+      "present_in_vulnerable_pct": 22.2,
+      "present_in_safe_pct": 26.4
+    },
+    {
+      "feature": "src_getQueryString",
+      "present_in_vulnerable_pct": 12.4,
+      "present_in_safe_pct": 9.1
+    },
+    {
+      "feature": "src_getTheValue",
+      "present_in_vulnerable_pct": 3.9,
+      "present_in_safe_pct": 15.5
+    },
+    {
+      "feature": "src_getInputStream",
+      "present_in_vulnerable_pct": 0.3,
+      "present_in_safe_pct": 0.2
+    },
+    {
+      "feature": "sink_sql_execute",
+      "present_in_vulnerable_pct": 16.3,
+      "present_in_safe_pct": 15.1
+    },
+    {
+      "feature": "sink_sql_prepareStatement",
+      "present_in_vulnerable_pct": 3.5,
+      "present_in_safe_pct": 3.6
+    },
+    {
+      "feature": "sink_cmd_exec",
+      "present_in_vulnerable_pct": 8.9,
+      "present_in_safe_pct": 9.4
+    },
+    {
+      "feature": "sink_file_access",
+      "present_in_vulnerable_pct": 31.0,
+      "present_in_safe_pct": 30.2
+    },
+    {
+      "feature": "sink_html_write",
+      "present_in_vulnerable_pct": 98.0,
+      "present_in_safe_pct": 97.9
+    },
+    {
+      "feature": "sink_html_format",
+      "present_in_vulnerable_pct": 7.6,
+      "present_in_safe_pct": 6.4
+    },
+    {
+      "feature": "sink_cookie_add",
+      "present_in_vulnerable_pct": 24.5,
+      "present_in_safe_pct": 28.5
+    },
+    {
+      "feature": "sink_session_store",
+      "present_in_vulnerable_pct": 21.3,
+      "present_in_safe_pct": 24.0
+    },
+    {
+      "feature": "sink_xpath",
+      "present_in_vulnerable_pct": 1.1,
+      "present_in_safe_pct": 1.5
+    },
+    {
+      "feature": "sink_ldap",
+      "present_in_vulnerable_pct": 1.9,
+      "present_in_safe_pct": 2.4
+    },
+    {
+      "feature": "sink_cipher",
+      "present_in_vulnerable_pct": 9.2,
+      "present_in_safe_pct": 8.8
+    },
+    {
+      "feature": "sink_digest",
+      "present_in_vulnerable_pct": 9.1,
+      "present_in_safe_pct": 8.1
+    },
+    {
+      "feature": "sink_weak_random",
+      "present_in_vulnerable_pct": 15.4,
+      "present_in_safe_pct": 0.0
+    },
+    {
+      "feature": "sink_secure_random",
+      "present_in_vulnerable_pct": 6.9,
+      "present_in_safe_pct": 23.8
+    },
+    {
+      "feature": "alg_DES",
+      "present_in_vulnerable_pct": 9.2,
+      "present_in_safe_pct": 0.0
+    },
+    {
+      "feature": "alg_AES",
+      "present_in_vulnerable_pct": 0.0,
+      "present_in_safe_pct": 7.0
+    },
+    {
+      "feature": "alg_MD5",
+      "present_in_vulnerable_pct": 2.0,
+      "present_in_safe_pct": 0.0
+    },
+    {
+      "feature": "alg_SHA1",
+      "present_in_vulnerable_pct": 4.3,
+      "present_in_safe_pct": 0.0
+    },
+    {
+      "feature": "alg_SHA256_512",
+      "present_in_vulnerable_pct": 2.8,
+      "present_in_safe_pct": 3.8
+    },
+    {
+      "feature": "alg_ECB_mode",
+      "present_in_vulnerable_pct": 2.3,
+      "present_in_safe_pct": 2.0
+    },
+    {
+      "feature": "alg_properties_driven",
+      "present_in_vulnerable_pct": 13.2,
+      "present_in_safe_pct": 13.8
+    },
+    {
+      "feature": "guard_prepared_param",
+      "present_in_vulnerable_pct": 3.5,
+      "present_in_safe_pct": 3.6
+    },
+    {
+      "feature": "guard_sql_placeholder",
+      "present_in_vulnerable_pct": 32.1,
+      "present_in_safe_pct": 32.7
+    },
+    {
+      "feature": "guard_encode_html",
+      "present_in_vulnerable_pct": 54.2,
+      "present_in_safe_pct": 59.5
+    },
+    {
+      "feature": "guard_secure_cookie",
+      "present_in_vulnerable_pct": 22.2,
+      "present_in_safe_pct": 28.5
+    },
+    {
+      "feature": "guard_insecure_cookie",
+      "present_in_vulnerable_pct": 2.5,
+      "present_in_safe_pct": 0.0
+    },
+    {
+      "feature": "guard_url_decode",
+      "present_in_vulnerable_pct": 40.1,
+      "present_in_safe_pct": 34.9
+    },
+    {
+      "feature": "guard_replace",
+      "present_in_vulnerable_pct": 8.8,
+      "present_in_safe_pct": 13.6
+    },
+    {
+      "feature": "guard_base64",
+      "present_in_vulnerable_pct": 14.1,
+      "present_in_safe_pct": 13.9
+    },
+    {
+      "feature": "flow_helper_thing",
+      "present_in_vulnerable_pct": 40.1,
+      "present_in_safe_pct": 42.9
+    },
+    {
+      "feature": "flow_list_remove",
+      "present_in_vulnerable_pct": 10.4,
+      "present_in_safe_pct": 13.3
+    },
+    {
+      "feature": "flow_map_put_get",
+      "present_in_vulnerable_pct": 10.9,
+      "present_in_safe_pct": 13.7
+    },
+    {
+      "feature": "flow_switch",
+      "present_in_vulnerable_pct": 10.1,
+      "present_in_safe_pct": 11.8
+    },
+    {
+      "feature": "flow_ternary",
+      "present_in_vulnerable_pct": 10.6,
+      "present_in_safe_pct": 12.8
+    },
+    {
+      "feature": "flow_if",
+      "present_in_vulnerable_pct": 100.0,
+      "present_in_safe_pct": 97.1
+    },
+    {
+      "feature": "flow_else",
+      "present_in_vulnerable_pct": 54.8,
+      "present_in_safe_pct": 59.1
+    },
+    {
+      "feature": "flow_const_arith_cond",
+      "present_in_vulnerable_pct": 12.4,
+      "present_in_safe_pct": 23.1
+    },
+    {
+      "feature": "flow_string_concat",
+      "present_in_vulnerable_pct": 77.0,
+      "present_in_safe_pct": 77.6
+    },
+    {
+      "feature": "flow_stringbuilder",
+      "present_in_vulnerable_pct": 11.2,
+      "present_in_safe_pct": 14.6
+    },
+    {
+      "feature": "flow_try_catch",
+      "present_in_vulnerable_pct": 55.7,
+      "present_in_safe_pct": 76.1
+    },
+    {
+      "feature": "flow_response_header",
+      "present_in_vulnerable_pct": 17.4,
+      "present_in_safe_pct": 15.8
+    },
+    {
+      "feature": "size_lines",
+      "present_in_vulnerable_pct": 100.0,
+      "present_in_safe_pct": 100.0
+    },
+    {
+      "feature": "size_chars",
+      "present_in_vulnerable_pct": 100.0,
+      "present_in_safe_pct": 100.0
+    },
+    {
+      "feature": "size_methods",
+      "present_in_vulnerable_pct": 100.0,
+      "present_in_safe_pct": 100.0
+    },
+    {
+      "feature": "df_bar_tainted",
+      "present_in_vulnerable_pct": 79.5,
+      "present_in_safe_pct": 28.5
+    },
+    {
+      "feature": "df_sink_tainted",
+      "present_in_vulnerable_pct": 61.2,
+      "present_in_safe_pct": 6.2
+    },
+    {
+      "feature": "df_tainted_sinks",
+      "present_in_vulnerable_pct": 61.2,
+      "present_in_safe_pct": 6.2
+    },
+    {
+      "feature": "df_constructs_resolved",
+      "present_in_vulnerable_pct": 54.8,
+      "present_in_safe_pct": 73.4
+    },
+    {
+      "feature": "df_const_replaced_input",
+      "present_in_vulnerable_pct": 8.1,
+      "present_in_safe_pct": 50.2
+    },
+    {
+      "feature": "df_sanitized",
+      "present_in_vulnerable_pct": 4.9,
+      "present_in_safe_pct": 10.0
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "split": {
+    "train": 2192,
+    "test": 548,
+    "seed": 42
+  },
+  "model_features": 476,
+  "cv_5fold_on_train": {
+    "Logistic Regression": {
+      "accuracy": 0.8244,
+      "precision": 0.8217,
+      "recall": 0.8428,
+      "f1": 0.8321,
+      "roc_auc": 0.9386,
+      "tp": 954,
+      "fp": 207,
+      "tn": 853,
+      "fn": 178,
+      "f1_fold_std": 0.0184,
+      "seconds": 1.2
+    },
+    "Random Forest": {
+      "accuracy": 0.797,
+      "precision": 0.7894,
+      "recall": 0.8277,
+      "f1": 0.8081,
+      "roc_auc": 0.8948,
+      "tp": 937,
+      "fp": 250,
+      "tn": 810,
+      "fn": 195,
+      "f1_fold_std": 0.0067,
+      "seconds": 9.6
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8422,
+      "precision": 0.8221,
+      "recall": 0.886,
+      "f1": 0.8529,
+      "roc_auc": 0.9424,
+      "tp": 1003,
+      "fp": 217,
+      "tn": 843,
+      "fn": 129,
+      "f1_fold_std": 0.0157,
+      "seconds": 11.9
+    },
+    "SVM (RBF)": {
+      "accuracy": 0.8289,
+      "precision": 0.8255,
+      "recall": 0.8481,
+      "f1": 0.8366,
+      "roc_auc": 0.9301,
+      "tp": 960,
+      "fp": 203,
+      "tn": 857,
+      "fn": 172,
+      "f1_fold_std": 0.0241,
+      "seconds": 10.4
+    }
+  },
+  "best_model": "Gradient Boosting",
+  "test_holdout": {
+    "accuracy": 0.8376,
+    "precision": 0.8277,
+    "recall": 0.8657,
+    "f1": 0.8463,
+    "roc_auc": 0.9482,
+    "tp": 245,
+    "fp": 51,
+    "tn": 214,
+    "fn": 38
+  },
+  "test_by_category": {
+    "cmdi": {
+      "accuracy": 0.72,
+      "precision": 0.7037,
+      "recall": 0.76,
+      "f1": 0.7308,
+      "roc_auc": 0.864,
+      "tp": 19,
+      "fp": 8,
+      "tn": 17,
+      "fn": 6,
+      "n": 50
+    },
+    "crypto": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "tp": 26,
+      "fp": 0,
+      "tn": 23,
+      "fn": 0,
+      "n": 49
+    },
+    "hash": {
+      "accuracy": 0.8085,
+      "precision": 0.7576,
+      "recall": 0.9615,
+      "f1": 0.8475,
+      "roc_auc": 0.9432,
+      "tp": 25,
+      "fp": 8,
+      "tn": 13,
+      "fn": 1,
+      "n": 47
+    },
+    "ldapi": {
+      "accuracy": 0.7273,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6667,
+      "roc_auc": 0.7333,
+      "tp": 3,
+      "fp": 1,
+      "tn": 5,
+      "fn": 2,
+      "n": 11
+    },
+    "pathtraver": {
+      "accuracy": 0.7778,
+      "precision": 0.7586,
+      "recall": 0.8148,
+      "f1": 0.7857,
+      "roc_auc": 0.8978,
+      "tp": 22,
+      "fp": 7,
+      "tn": 20,
+      "fn": 5,
+      "n": 54
+    },
+    "securecookie": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "tp": 7,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "n": 13
+    },
+    "sqli": {
+      "accuracy": 0.7624,
+      "precision": 0.7679,
+      "recall": 0.7963,
+      "f1": 0.7818,
+      "roc_auc": 0.8944,
+      "tp": 43,
+      "fp": 13,
+      "tn": 34,
+      "fn": 11,
+      "n": 101
+    },
+    "trustbound": {
+      "accuracy": 0.8462,
+      "precision": 0.8421,
+      "recall": 0.9412,
+      "f1": 0.8889,
+      "roc_auc": 0.9346,
+      "tp": 16,
+      "fp": 3,
+      "tn": 6,
+      "fn": 1,
+      "n": 26
+    },
+    "weakrand": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "tp": 44,
+      "fp": 0,
+      "tn": 55,
+      "fn": 0,
+      "n": 99
+    },
+    "xpathi": {
+      "accuracy": 0.5714,
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4,
+      "roc_auc": 0.5,
+      "tp": 1,
+      "fp": 1,
+      "tn": 3,
+      "fn": 2,
+      "n": 7
+    },
+    "xss": {
+      "accuracy": 0.7802,
+      "precision": 0.7959,
+      "recall": 0.7959,
+      "f1": 0.7959,
+      "roc_auc": 0.9128,
+      "tp": 39,
+      "fp": 10,
+      "tn": 32,
+      "fn": 10,
+      "n": 91
+    }
+  },
+  "test_by_threshold": {
+    "0.4": {
+      "accuracy": 0.8449,
+      "precision": 0.7812,
+      "recall": 0.9717,
+      "f1": 0.8661,
+      "roc_auc": 0.9482,
+      "tp": 275,
+      "fp": 77,
+      "tn": 188,
+      "fn": 8
+    },
+    "0.5": {
+      "accuracy": 0.8376,
+      "precision": 0.8277,
+      "recall": 0.8657,
+      "f1": 0.8463,
+      "roc_auc": 0.9482,
+      "tp": 245,
+      "fp": 51,
+      "tn": 214,
+      "fn": 38
+    },
+    "0.6": {
+      "accuracy": 0.8449,
+      "precision": 0.9304,
+      "recall": 0.7562,
+      "f1": 0.8343,
+      "roc_auc": 0.9482,
+      "tp": 214,
+      "fp": 16,
+      "tn": 249,
+      "fn": 69
+    },
+    "0.75": {
+      "accuracy": 0.7883,
+      "precision": 1.0,
+      "recall": 0.5901,
+      "f1": 0.7422,
+      "roc_auc": 0.9482,
+      "tp": 167,
+      "fp": 0,
+      "tn": 265,
+      "fn": 116
+    }
+  },
+  "unseen_category": {
+    "accuracy": 0.6328,
+    "precision": 0.7353,
+    "recall": 0.4516,
+    "f1": 0.5595,
+    "roc_auc": 0.6607,
+    "tp": 639,
+    "fp": 230,
+    "tn": 1095,
+    "fn": 776
+  },
+  "unseen_by_category": {
+    "cmdi": {
+      "accuracy": 0.8048,
+      "precision": 0.9873,
+      "recall": 0.619,
+      "f1": 0.761,
+      "roc_auc": 0.8964,
+      "tp": 78,
+      "fp": 1,
+      "tn": 124,
+      "fn": 48,
+      "n": 251
+    },
+    "crypto": {
+      "accuracy": 0.4024,
+      "precision": 0.2069,
+      "recall": 0.0462,
+      "f1": 0.0755,
+      "roc_auc": 0.2337,
+      "tp": 6,
+      "fp": 23,
+      "tn": 93,
+      "fn": 124,
+      "n": 246
+    },
+    "hash": {
+      "accuracy": 0.4534,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5022,
+      "tp": 0,
+      "fp": 0,
+      "tn": 107,
+      "fn": 129,
+      "n": 236
+    },
+    "ldapi": {
+      "accuracy": 0.6102,
+      "precision": 1.0,
+      "recall": 0.1481,
+      "f1": 0.2581,
+      "roc_auc": 0.7274,
+      "tp": 4,
+      "fp": 0,
+      "tn": 32,
+      "fn": 23,
+      "n": 59
+    },
+    "pathtraver": {
+      "accuracy": 0.7687,
+      "precision": 0.8034,
+      "recall": 0.7068,
+      "f1": 0.752,
+      "roc_auc": 0.8789,
+      "tp": 94,
+      "fp": 23,
+      "tn": 112,
+      "fn": 39,
+      "n": 268
+    },
+    "securecookie": {
+      "accuracy": 0.4925,
+      "precision": 0.5238,
+      "recall": 0.6111,
+      "f1": 0.5641,
+      "roc_auc": 0.5112,
+      "tp": 22,
+      "fp": 20,
+      "tn": 11,
+      "fn": 14,
+      "n": 67
+    },
+    "sqli": {
+      "accuracy": 0.7242,
+      "precision": 0.8342,
+      "recall": 0.6103,
+      "f1": 0.7049,
+      "roc_auc": 0.8354,
+      "tp": 166,
+      "fp": 33,
+      "tn": 199,
+      "fn": 106,
+      "n": 504
+    },
+    "trustbound": {
+      "accuracy": 0.6825,
+      "precision": 0.7792,
+      "recall": 0.7229,
+      "f1": 0.75,
+      "roc_auc": 0.8144,
+      "tp": 60,
+      "fp": 17,
+      "tn": 26,
+      "fn": 23,
+      "n": 126
+    },
+    "weakrand": {
+      "accuracy": 0.5396,
+      "precision": 0.2,
+      "recall": 0.0138,
+      "f1": 0.0258,
+      "roc_auc": 0.5019,
+      "tp": 3,
+      "fp": 12,
+      "tn": 263,
+      "fn": 215,
+      "n": 493
+    },
+    "xpathi": {
+      "accuracy": 0.6857,
+      "precision": 0.7,
+      "recall": 0.4667,
+      "f1": 0.56,
+      "roc_auc": 0.79,
+      "tp": 7,
+      "fp": 3,
+      "tn": 17,
+      "fn": 8,
+      "n": 35
+    },
+    "xss": {
+      "accuracy": 0.6813,
+      "precision": 0.67,
+      "recall": 0.8089,
+      "f1": 0.733,
+      "roc_auc": 0.7118,
+      "tp": 199,
+      "fp": 98,
+      "tn": 111,
+      "fn": 47,
+      "n": 455
+    }
+  },
+  "top_features": [
+    {
+      "feature": "sink_secure_random",
+      "importance": 0.1743
+    },
+    {
+      "feature": "tfidf_getTheValue",
+      "importance": 0.0911
+    },
+    {
+      "feature": "alg_DES",
+      "importance": 0.062
+    },
+    {
+      "feature": "flow_const_arith_cond",
+      "importance": 0.0527
+    },
+    {
+      "feature": "tfidf_get",
+      "importance": 0.0508
+    },
+    {
+      "feature": "alg_AES",
+      "importance": 0.0495
+    },
+    {
+      "feature": "tfidf_getName",
+      "importance": 0.0472
+    },
+    {
+      "feature": "sink_weak_random",
+      "importance": 0.0409
+    },
+    {
+      "feature": "alg_SHA1",
+      "importance": 0.0348
+    },
+    {
+      "feature": "size_chars",
+      "importance": 0.0234
+    },
+    {
+      "feature": "guard_sql_placeholder",
+      "importance": 0.0223
+    },
+    {
+      "feature": "sink_digest",
+      "importance": 0.0221
+    },
+    {
+      "feature": "guard_insecure_cookie",
+      "importance": 0.0145
+    },
+    {
+      "feature": "tfidf_append",
+      "importance": 0.0142
+    },
+    {
+      "feature": "tfidf_num",
+      "importance": 0.0137
+    }
+  ]
+}

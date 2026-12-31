@@ -1,0 +1,22 @@
+Model: SVM (RBF)  |  files scanned: 10  |  fail threshold: 0.5
+  RISK  LEVEL   FILE
+ 1.000  HIGH    demo_heldout/BenchmarkTest00810.java   <-- flagged
+                line 74 [HIGH]: untrusted input reaches HTML response
+                  fix: Encode output first: ESAPI.encoder().encodeForHTML(value) or HtmlUtils.htmlEscape(value).
+ 1.000  HIGH    demo_heldout/BenchmarkTest01889.java   <-- flagged
+                line 73 [HIGH]: untrusted input reaches SQL query (sql)
+                  fix: Use a PreparedStatement (or JPA parameters) with ? placeholders; never join input into SQL text.
+ 0.999  HIGH    demo_heldout/BenchmarkTest01642.java   <-- flagged
+                line 73 [HIGH]: untrusted input reaches file path
+                  fix: Do not build paths from input; keep only the file name and check getCanonicalPath() stays in a safe folder.
+ 0.988  HIGH    demo_heldout/BenchmarkTest00057.java   <-- flagged
+                line 84 [MEDIUM]: weak cipher DES/CBC/PKCS5Padding
+                  fix: Use AES/GCM/NoPadding with a 256-bit key.
+ 0.002  LOW     demo_heldout/BenchmarkTest02252.java
+ 0.001  LOW     demo_heldout/BenchmarkTest01532.java
+ 0.001  LOW     demo_heldout/BenchmarkTest02481.java
+ 0.001  LOW     demo_heldout/BenchmarkTest02033.java
+ 0.001  LOW     demo_heldout/BenchmarkTest02010.java
+ 0.000  LOW     demo_heldout/BenchmarkTest02667.java
+
+RESULT: FAIL  (4 of 10 files flagged)

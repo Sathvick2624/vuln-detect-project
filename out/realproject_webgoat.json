@@ -1,0 +1,174 @@
+{
+  "project": "OWASP WebGoat",
+  "webgoat_commit": "f72e175 (27 Dec 2026)",
+  "java_files": 468,
+  "flagged": 25,
+  "review": 389,
+  "over_threshold_model_only": 414,
+  "findings_in_flagged": {
+    "predictable random number": 15,
+    "untrusted input reaches session store": 3,
+    "untrusted input reaches HTML output": 1,
+    "untrusted input reaches SQL query": 14,
+    "MD5 hash": 1,
+    "untrusted input reaches file path": 1
+  },
+  "sql_lessons_total": 13,
+  "sql_lessons_caught": 11,
+  "sql_lessons_missed": [
+    "sqlinjection/introduction/SqlInjectionLesson5.java",
+    "sqlinjection/mitigation/SqlInjectionLesson10b.java"
+  ],
+  "flagged_files": [
+    {
+      "risk": 1.0,
+      "file": "lessons/cryptography/EncodingAssignment.java",
+      "line": 37,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 1.0,
+      "file": "lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+      "line": 11,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.999,
+      "file": "lessons/xxe/Ping.java",
+      "line": 35,
+      "finding": "untrusted input reaches HTML output (via logLine)"
+    },
+    {
+      "risk": 0.999,
+      "file": "lessons/sqlinjection/advanced/SqlInjectionAdvancedBlindArticle.java",
+      "line": 35,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.999,
+      "file": "lessons/challenges/challenge7/PasswordResetLink.java",
+      "line": 15,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.999,
+      "file": "lessons/cryptography/timing/InsecureHmacValidator.java",
+      "line": 7,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.997,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson2.java",
+      "line": 49,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.996,
+      "file": "lessons/challenges/challenge5/Assignment5.java",
+      "line": 44,
+      "finding": "untrusted input reaches SQL query (via password_login, username_login)"
+    },
+    {
+      "risk": 0.992,
+      "file": "lessons/sqlinjection/mitigation/Servers.java",
+      "line": 50,
+      "finding": "untrusted input reaches SQL query (via column)"
+    },
+    {
+      "risk": 0.992,
+      "file": "lessons/jwt/JWTSecretKeyEndpoint.java",
+      "line": 38,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.985,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson4.java",
+      "line": 46,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.985,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson3.java",
+      "line": 47,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.947,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson10.java",
+      "line": 56,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.918,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson5a.java",
+      "line": 52,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.891,
+      "file": "lessons/httpbasics/HttpBasicsExternal.java",
+      "line": 35,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.89,
+      "file": "lessons/cryptography/HashingAssignment.java",
+      "line": 37,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.884,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "line": 62,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.866,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson9.java",
+      "line": 65,
+      "finding": "untrusted input reaches SQL query (via queryInjection)"
+    },
+    {
+      "risk": 0.845,
+      "file": "lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "line": 61,
+      "finding": "untrusted input reaches SQL query (via checkUserQuery)"
+    },
+    {
+      "risk": 0.827,
+      "file": "lessons/sqlinjection/advanced/SqlInjectionLesson6a.java",
+      "line": 72,
+      "finding": "untrusted input reaches SQL query (via query)"
+    },
+    {
+      "risk": 0.806,
+      "file": "lessons/csrf/CSRFGetFlag.java",
+      "line": 39,
+      "finding": "predictable random number"
+    },
+    {
+      "risk": 0.806,
+      "file": "lessons/webauthn/GoatBankCeremonyEndpoints.java",
+      "line": 46,
+      "finding": "untrusted input reaches session store (via challenge)"
+    },
+    {
+      "risk": 0.803,
+      "file": "lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+      "line": 48,
+      "finding": "untrusted input reaches SQL query (via queryString)"
+    },
+    {
+      "risk": 0.705,
+      "file": "lessons/pathtraversal/ProfileUploadRetrieval.java",
+      "line": 101,
+      "finding": "untrusted input reaches file path (via id)"
+    },
+    {
+      "risk": 0.579,
+      "file": "lessons/challenges/challenge1/ImageServlet.java",
+      "line": 21,
+      "finding": "predictable random number"
+    }
+  ]
+}

@@ -1,0 +1,5726 @@
+{
+ "scanner": "/home/claude/p237/project_v3_backup",
+ "clean_dev_gson": {
+  "files": 88,
+  "flagged": 0,
+  "review": 80,
+  "flagged_files": [],
+  "finding_types": {}
+ },
+ "clean_dev_commons-lang": {
+  "files": 264,
+  "flagged": 3,
+  "review": 248,
+  "flagged_files": [
+   "commons-lang/src/main/java/org/apache/commons/lang3/ArrayUtils.java",
+   "commons-lang/src/main/java/org/apache/commons/lang3/RandomStringUtils.java",
+   "commons-lang/src/main/java/org/apache/commons/lang3/RandomUtils.java"
+  ],
+  "finding_types": {
+   "predictable random number": 6
+  }
+ },
+ "clean_dev_commons-io": {
+  "files": 278,
+  "flagged": 1,
+  "review": 265,
+  "flagged_files": [
+   "commons-io/src/main/java/org/apache/commons/io/input/MessageDigestCalculatingInputStream.java"
+  ],
+  "finding_types": {
+   "MD5 hash": 1
+  }
+ },
+ "clean_test_commons-text": {
+  "files": 113,
+  "flagged": 1,
+  "review": 110,
+  "flagged_files": [
+   "commons-text/src/main/java/org/apache/commons/text/RandomStringGenerator.java"
+  ],
+  "finding_types": {
+   "predictable random number": 3
+  }
+ },
+ "clean_test_spring-petclinic": {
+  "files": 30,
+  "flagged": 0,
+  "review": 30,
+  "flagged_files": [],
+  "finding_types": {}
+ },
+ "clean_test_commons-codec": {
+  "files": 90,
+  "flagged": 1,
+  "review": 83,
+  "flagged_files": [
+   "commons-codec/src/main/java/org/apache/commons/codec/digest/MessageDigestAlgorithms.java"
+  ],
+  "finding_types": {
+   "MD5 hash": 1,
+   "SHA-1 hash": 1
+  }
+ },
+ "clean_test_commons-collections": {
+  "files": 367,
+  "flagged": 1,
+  "review": 348,
+  "flagged_files": [
+   "commons-collections/src/main/java/org/apache/commons/collections4/MapUtils.java"
+  ],
+  "finding_types": {
+   "untrusted input reaches HTML output": 16
+  }
+ },
+ "clean_test_jhipster-sample-app": {
+  "files": 86,
+  "flagged": 0,
+  "review": 83,
+  "flagged_files": [],
+  "finding_types": {}
+ },
+ "vulnapp_methods": [
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level1",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level2",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level3",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level4",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level5",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level6",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level7",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level8",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level9",
+   "secure": false,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/passwordReset/PasswordResetVulnerability.java",
+   "method": "level10Secure",
+   "secure": true,
+   "category": "passwordReset",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": true,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": true,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/commandInjection/CommandInjection.java",
+   "method": "getVulnerablePayloadLevel8",
+   "secure": true,
+   "category": "commandInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getSecurePayloadLevel8",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/persistent/PersistentXSSInHTMLTagVulnerability.java",
+   "method": "getSecurePayloadLevel9",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+   "method": "getSecurePayloadLevel4",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSWithHtmlTagInjection.java",
+   "method": "getSecurePayloadLevel5",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xss/reflected/XSSInImgTagAttribute.java",
+   "method": "getVulnerablePayloadLevelSecure",
+   "secure": true,
+   "category": "xss",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.java",
+   "method": "level1SessionFixation",
+   "secure": false,
+   "category": "sessionManagement",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.java",
+   "method": "level2PredictableSessionId",
+   "secure": false,
+   "category": "sessionManagement",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.java",
+   "method": "level3ObscuredPredictableSessionId",
+   "secure": false,
+   "category": "sessionManagement",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.java",
+   "method": "level4MissingLogoutInvalidation",
+   "secure": false,
+   "category": "sessionManagement",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.java",
+   "method": "level5NoLoginRateLimiting",
+   "secure": false,
+   "category": "sessionManagement",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sessionManagement/SessionManagementVulnerability.java",
+   "method": "level6SecureSessionManagement",
+   "secure": true,
+   "category": "sessionManagement",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getSecurePayloadLevel5",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getSecurePayloadLevel6",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getSecurePayloadLevel10",
+   "secure": false,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cryptographicFailures/CryptographicFailuresVulnerability.java",
+   "method": "getSecurePayloadLevel11",
+   "secure": true,
+   "category": "cryptographicFailures",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure2CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure3CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure4CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure5CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure6CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure7CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure8CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure9CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevelUnsecure10CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getHeaderInjectionVulnerability",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevel14CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevel15CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getVulnerablePayloadLevel16CookieBased",
+   "secure": false,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getSecurePayloadLevel17HeaderBased",
+   "secure": true,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getSecurePayloadLevel18HeaderBased",
+   "secure": true,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/jwt/JWTVulnerability.java",
+   "method": "getSecurePayloadLevel19HeaderBased",
+   "secure": true,
+   "category": "jwt",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": true,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel8",
+   "secure": false,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ssrf/SSRFVulnerability.java",
+   "method": "getVulnerablePayloadLevel9",
+   "secure": true,
+   "category": "ssrf",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel8",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel9",
+   "secure": false,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel10",
+   "secure": true,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel11",
+   "secure": true,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/fileupload/UnrestrictedFileUpload.java",
+   "method": "getVulnerablePayloadLevel12",
+   "secure": true,
+   "category": "fileupload",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel8",
+   "secure": true,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel9",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel10",
+   "secure": false,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel11",
+   "secure": true,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/openRedirect/Http3xxStatusCodeBasedInjection.java",
+   "method": "getVulnerablePayloadLevel12",
+   "secure": true,
+   "category": "openRedirect",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.java",
+   "method": "level1RequestOTP",
+   "secure": false,
+   "category": "otp",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.805
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.java",
+   "method": "level2RequestOTP",
+   "secure": false,
+   "category": "otp",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.805
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.java",
+   "method": "level3RequestOTP",
+   "secure": false,
+   "category": "otp",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.805
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.java",
+   "method": "level4RequestOTP",
+   "secure": false,
+   "category": "otp",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.805
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/otp/OTPVulnerability.java",
+   "method": "level5RequestOTP",
+   "secure": true,
+   "category": "otp",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.805
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level1",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level2",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level3",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level4",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level5",
+   "secure": true,
+   "category": "idor",
+   "in_scope": false,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via tokenUserId)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level6",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level7",
+   "secure": true,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level8",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level9",
+   "secure": false,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/idor/IDORVulnerability.java",
+   "method": "level10",
+   "secure": true,
+   "category": "idor",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "cachePoisoning",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "cachePoisoning",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "cachePoisoning",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "cachePoisoning",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/cachePoisoning/CachePoisoningVulnerability.java",
+   "method": "getSecurePayloadLevel5",
+   "secure": true,
+   "category": "cachePoisoning",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
+   "method": "level1",
+   "secure": false,
+   "category": "ldapInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
+   "method": "level2",
+   "secure": false,
+   "category": "ldapInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
+   "method": "level3",
+   "secure": false,
+   "category": "ldapInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
+   "method": "level4",
+   "secure": true,
+   "category": "ldapInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
+   "method": "level5",
+   "secure": false,
+   "category": "ldapInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/ldapInjection/LDAPInjectionVulnerability.java",
+   "method": "level6",
+   "secure": true,
+   "category": "ldapInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel8",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel9",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel10",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel11",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel12",
+   "secure": false,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel13",
+   "secure": true,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel14",
+   "secure": true,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches file path (via fileName)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/pathTraversal/PathTraversalVulnerability.java",
+   "method": "getVulnerablePayloadLevel15",
+   "secure": true,
+   "category": "pathTraversal",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel3",
+   "secure": true,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": true,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel5",
+   "secure": true,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel6",
+   "secure": false,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel7",
+   "secure": true,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel8",
+   "secure": true,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/xxe/XXEVulnerability.java",
+   "method": "getVulnerablePayloadLevel9",
+   "secure": true,
+   "category": "xxe",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationVulnerability.java",
+   "method": "getVulnerablePayloadLevel1",
+   "secure": false,
+   "category": "deserialization",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.678
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationVulnerability.java",
+   "method": "getVulnerablePayloadLevel2",
+   "secure": false,
+   "category": "deserialization",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.678
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationVulnerability.java",
+   "method": "getSecurePayloadLevel3",
+   "secure": true,
+   "category": "deserialization",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.678
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/deserialization/InsecureDeserializationVulnerability.java",
+   "method": "getVulnerablePayloadLevel4",
+   "secure": false,
+   "category": "deserialization",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.678
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level1SQLi",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level2Logging",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level3Plaintext",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level4Md5",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": true,
+   "findings": [
+    "MD5 hash (broken)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level5Sha1",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": true,
+   "findings": [
+    "SHA-1 hash (weak)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level6Sha256NoSalt",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level7UsernameEnumeration",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level8WeakPassword",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level9Secure",
+   "secure": true,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/authentication/AuthenticationVulnerability.java",
+   "method": "level10LowIterationHashing",
+   "secure": false,
+   "category": "authentication",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel1",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel2",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel3",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel4",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel5",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via namedParameters)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel6",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel7",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel8",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/UnionBasedSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel9",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel1",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel2",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel3",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel4",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)",
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel5",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel6",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/ErrorBasedSQLInjectionVulnerability.java",
+   "method": "doesCarInformationExistsLevel7",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.806
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel1",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.876
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel2",
+   "secure": false,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.876
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel3",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via id)"
+   ],
+   "file_risk": 0.876
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel4",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.876
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/sqlInjection/BlindSQLInjectionVulnerability.java",
+   "method": "getCarInformationLevel5",
+   "secure": true,
+   "category": "sqlInjection",
+   "in_scope": true,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.876
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "noFramingProtection",
+   "secure": false,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "xFrameOptionsAllowAll",
+   "secure": false,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "xFrameOptionsSameOrigin",
+   "secure": false,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "xFrameOptionsDeny",
+   "secure": true,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "cspFrameAncestorsNone",
+   "secure": true,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "overlayAttackNoProtection",
+   "secure": false,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  },
+  {
+   "file": "VulnerableApp/src/main/java/org/sasanlabs/service/vulnerability/clickjacking/ClickjackingVulnerability.java",
+   "method": "overlayAttackSameOrigin",
+   "secure": false,
+   "category": "clickjacking",
+   "in_scope": false,
+   "detected": false,
+   "findings": [],
+   "file_risk": 0.734
+  }
+ ],
+ "jsc_methods": [
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/CommandInject.java",
+   "method": "/codeinject/sec",
+   "secure": true,
+   "category": "CommandInject.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Deserialize.java",
+   "method": "/rememberMe/vuln",
+   "secure": false,
+   "category": "Deserialize.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Deserialize.java",
+   "method": "/rememberMe/security",
+   "secure": true,
+   "category": "Deserialize.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/PathTraversal.java",
+   "method": "/path_traversal/vul",
+   "secure": false,
+   "category": "PathTraversal.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/PathTraversal.java",
+   "method": "/path_traversal/sec",
+   "secure": true,
+   "category": "PathTraversal.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Cookies.java",
+   "method": "/vuln01",
+   "secure": false,
+   "category": "Cookies.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Cookies.java",
+   "method": "/vuln02",
+   "secure": false,
+   "category": "Cookies.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Cookies.java",
+   "method": "/vuln03",
+   "secure": false,
+   "category": "Cookies.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Cookies.java",
+   "method": "/vuln04",
+   "secure": false,
+   "category": "Cookies.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Cookies.java",
+   "method": "/vuln05",
+   "secure": false,
+   "category": "Cookies.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/Cookies.java",
+   "method": "/vuln06",
+   "secure": false,
+   "category": "Cookies.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/xmlReader/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/xmlReader/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/SAXBuilder/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/SAXBuilder/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/SAXReader/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/SAXReader/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/SAXParser/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/SAXParser/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/Digester/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/Digester/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/DocumentBuilder/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/DocumentBuilder/Sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/DocumentBuilder/xinclude/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/DocumentBuilder/xinclude/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/XMLReader/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/XMLReader/sec",
+   "secure": true,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/DocumentHelper/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XXE.java",
+   "method": "/xmlbeam/vuln",
+   "secure": false,
+   "category": "XXE.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/URLWhiteList.java",
+   "method": "/sec",
+   "secure": true,
+   "category": "URLWhiteList.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/QLExpress.java",
+   "method": "/vuln1",
+   "secure": false,
+   "category": "QLExpress.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/QLExpress.java",
+   "method": "/sec",
+   "secure": true,
+   "category": "QLExpress.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/XSS.java",
+   "method": "/safe",
+   "secure": true,
+   "category": "XSS.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/GetRequestURI.java",
+   "method": "/exclued/vuln",
+   "secure": false,
+   "category": "GetRequestURI.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/CRLFInjection.java",
+   "method": "/safecode",
+   "secure": true,
+   "category": "CRLFInjection.java",
+   "in_scope": false,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SpEL.java",
+   "method": "/spel/vuln1",
+   "secure": false,
+   "category": "SpEL.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SpEL.java",
+   "method": "spel/vuln2",
+   "secure": false,
+   "category": "SpEL.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SpEL.java",
+   "method": "spel/sec",
+   "secure": true,
+   "category": "SpEL.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/jdbc/vuln",
+   "secure": false,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via sql)"
+   ]
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/jdbc/sec",
+   "secure": true,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via sql)"
+   ]
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/jdbc/ps/vuln",
+   "secure": false,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": true,
+   "findings": [
+    "untrusted input reaches SQL query (via sql)"
+   ]
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/vuln01",
+   "secure": false,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/vuln02",
+   "secure": false,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/orderby/vuln03",
+   "secure": false,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/sec01",
+   "secure": true,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/sec02",
+   "secure": true,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/sec03",
+   "secure": true,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SQLI.java",
+   "method": "/mybatis/orderby/sec04",
+   "secure": true,
+   "category": "SQLI.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/URLRedirect.java",
+   "method": "/sendRedirect/sec",
+   "secure": true,
+   "category": "URLRedirect.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/urlConnection/vuln",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/urlConnection/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/HttpURLConnection/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/HttpURLConnection/vuln",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/request/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/ImageIO/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/okhttp/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/httpclient/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/commonsHttpClient/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/Jsoup/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/IOUtils/sec",
+   "secure": true,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/HttpSyncClients/vuln",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/restTemplate/vuln1",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/restTemplate/vuln2",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/hutool/vuln",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  },
+  {
+   "file": "java-sec-code/src/main/java/org/joychou/controller/SSRF.java",
+   "method": "/dnsrebind/vuln",
+   "secure": false,
+   "category": "SSRF.java",
+   "in_scope": true,
+   "detected": false,
+   "findings": []
+  }
+ ],
+ "vulnapp_other_files": {
+  "files": 141,
+  "flagged": 6
+ },
+ "vul4j_files": [
+  {
+   "cve_dir": "_54153ade74",
+   "file": "src__main__java__simple2__representacionruta__Bus.java",
+   "side": "before",
+   "risk": 0.979,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63e2c42f4c",
+   "file": "src__main__java__render__quantifyit__statistics__descriptive__Summary.java",
+   "side": "before",
+   "risk": 0.977,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000056_15f39fc49d",
+   "file": "src__main__java__hudson__tasks__junit__XMLEntityResolver.java",
+   "side": "before",
+   "risk": 0.973,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_578ca16e86",
+   "file": "backend__manager__modules__bll__src__main__java__org__ovirt__engine__core__bll__QueryData.java",
+   "side": "before",
+   "risk": 0.97,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_85602e35e3",
+   "file": "src__main__java__javax__servlet__HttpConstraintElement.java",
+   "side": "before",
+   "risk": 0.963,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-11272_b2d4fec361",
+   "file": "core__src__main__java__org__springframework__security__authentication__encoding__PlaintextPasswordEncoder.java",
+   "side": "before",
+   "risk": 0.957,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_aa00448087",
+   "file": "api__src__main__java__org__everit__token__api__dto__Token.java",
+   "side": "before",
+   "risk": 0.945,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_5195814fe7",
+   "file": "src__main__java__com__morgan__foodmart__database__EmployeeDatabaseException.java",
+   "side": "before",
+   "risk": 0.936,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000111_25f6afbb02",
+   "file": "src__main__java__hudson__scm__SubversionStatus.java",
+   "side": "before",
+   "risk": 0.933,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-8152_e504880441",
+   "file": "src__main__java__org__apache__xml__security__stax__ext__InputProcessorChain.java",
+   "side": "before",
+   "risk": 0.922,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-7809_1f301038a7",
+   "file": "core__src__main__java__org__apache__struts2__util__TokenHelper.java",
+   "side": "before",
+   "risk": 0.914,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "predictable random number"
+   ]
+  },
+  {
+   "cve_dir": "_39a53a830d",
+   "file": "gov.usgs.warc.iridium.sbd.decoder__src__main__java__gov__usgs__warc__iridium__sbd__decoder__parser__elements__Payload.java",
+   "side": "before",
+   "risk": 0.908,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__dto__MedicalRecordAddDto.java",
+   "side": "before",
+   "risk": 0.901,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_f2c79e8b51",
+   "file": "src__main__java__org__semux__util__FileUtil.java",
+   "side": "before",
+   "risk": 0.889,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_68b300173f",
+   "file": "hbase-server__src__main__java__org__apache__hadoop__hbase__http__jmx__JMXJsonServlet.java",
+   "side": "before",
+   "risk": 0.883,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "untrusted input reaches HTML output (via jsonpcb, writer)",
+    "untrusted input reaches HTML output (via writer)"
+   ]
+  },
+  {
+   "cve_dir": "_5195814fe7",
+   "file": "src__main__java__com__morgan__foodmart__database__EmployeeDetails.java",
+   "side": "before",
+   "risk": 0.88,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__dto__MedicalRecordEditDto.java",
+   "side": "before",
+   "risk": 0.877,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-8046_8f269e28fe",
+   "file": "spring-data-rest-webmvc__src__main__java__org__springframework__data__rest__webmvc__json__patch__AddOperation.java",
+   "side": "before",
+   "risk": 0.876,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__dto__MedicalRecordAddForEmpClinicDto.java",
+   "side": "before",
+   "risk": 0.875,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-15801_c70b65c5df",
+   "file": "oauth2__oauth2-jose__src__main__java__org__springframework__security__oauth2__jwt__JwtIssuerValidator.java",
+   "side": "before",
+   "risk": 0.874,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000615_1a783729a1",
+   "file": "protocols__ovsdb__rfc__src__main__java__org__onosproject__ovsdb__rfc__utils__VersionUtil.java",
+   "side": "before",
+   "risk": 0.847,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_173c94658e",
+   "file": "server__zanata-model__src__main__java__org__zanata__model__HSimpleComment.java",
+   "side": "before",
+   "risk": 0.819,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_7b45b102af",
+   "file": "src__main__java__Ropa__Prenda.java",
+   "side": "before",
+   "risk": 0.814,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_aa00448087",
+   "file": "entity__src__main__java__org__everit__token__entity__TokenEntity.java",
+   "side": "before",
+   "risk": 0.812,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_8f1315a710",
+   "file": "frontend__webadmin__modules__uicommonweb__src__main__java__org__ovirt__engine__ui__uicommonweb__models__ConsolesBase.java",
+   "side": "before",
+   "risk": 0.81,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_9825e46116",
+   "file": "src__main__java__com__mycompany__exec__ScriptParameters.java",
+   "side": "before",
+   "risk": 0.808,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_a4f7277a15",
+   "file": "core__src__main__java__com__adobe__aem__guides__wknd__core__components__impl__BylineImpl.java",
+   "side": "before",
+   "risk": 0.807,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_173c94658e",
+   "file": "server__zanata-model__src__main__java__org__zanata__model__HPersonEmailValidationKey.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_8ccc59d673",
+   "file": "src__main__java__com__parkit__parkingsystem__model__Ticket.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_36a8131ead",
+   "file": "drools-planner-examples__src__main__java__org__drools__planner__examples__pas__domain__Patient.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_a8f5fa3225",
+   "file": "src__main__java__com__puppycrawl__tools__checkstyle__checks__javadoc__JavadocNodeImpl.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-17202_6a79d35d66",
+   "file": "src__main__java__org__apache__commons__imaging__formats__jpeg__decoder__JpegDecoder.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1431636cba",
+   "file": "backend__manager__modules__vdsbroker__src__main__java__org__ovirt__engine__core__vdsbroker__vdsbroker__VmInfoBuilderBase.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-5253_845eccb648",
+   "file": "rt__rs__security__sso__saml__src__main__java__org__apache__cxf__rs__security__saml__sso__SAMLSSOResponseValidator.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_173c94658e",
+   "file": "server__zanata-model__src__main__java__org__zanata__model__HDocumentHistory.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-10006_7313931dc3",
+   "file": "src__main__java__org__owasp__validator__html__scan__MagicSAXFilter.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2013-2186_163a6061fb",
+   "file": "src__main__java__org__apache__commons__fileupload__disk__DiskFileItem.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-0050_c61ff05b32",
+   "file": "src__main__java__org__apache__commons__fileupload__FileUploadBase.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-0050_c61ff05b32",
+   "file": "src__main__java__org__apache__commons__fileupload__MultipartStream.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-0263_7d19340bcd",
+   "file": "camel-core__src__main__java__org__apache__camel__converter__jaxp__XmlConverter.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-0264_1df559649a",
+   "file": "camel-core__src__main__java__org__apache__camel__builder__xml__XPathBuilder.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-6748_4edb78991f",
+   "file": "src__main__java__org__jsoup__parser__TokeniserState.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-3081_f238cf4f10",
+   "file": "core__src__main__java__com__opensymphony__xwork2__ognl__OgnlUtil.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "untrusted input reaches SQL query (via tree)"
+   ]
+  },
+  {
+   "cve_dir": "CVE-2016-3720_f0f19a4c92",
+   "file": "src__main__java__com__fasterxml__jackson__dataformat__xml__XmlFactory.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-4436_237432512d",
+   "file": "core__src__main__java__org__apache__struts2__dispatcher__mapper__DefaultActionMapper.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-6798_fb2719e829",
+   "file": "bundles__extensions__xss__src__main__java__org__apache__sling__xss__impl__XSSAPIImpl.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-7051_eeff2c312e",
+   "file": "src__main__java__com__fasterxml__jackson__dataformat__xml__XmlFactory.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000355_701ea95a52",
+   "file": "core__src__main__java__hudson__util__XStream2.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000487_b38a1b3a43",
+   "file": "src__main__java__org__codehaus__plexus__util__cli__Commandline.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000487_b38a1b3a43",
+   "file": "src__main__java__org__codehaus__plexus__util__cli__shell__Shell.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-15717_ec6764d165",
+   "file": "src__main__java__org__apache__sling__xss__impl__XSSAPIImpl.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-5662_660ef628d6",
+   "file": "batik-dom__src__main__java__org__apache__batik__dom__util__SAXDocumentFactory.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000820_45bc09c8bd",
+   "file": "src__main__java__apoc__load__Xml.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000865_0cd7ec12b7",
+   "file": "src__main__java__org__kohsuke__groovy__sandbox__SandboxTransformer.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1002201_759b72f33b",
+   "file": "src__main__java__org__zeroturnaround__zip__ZipUtil.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-11771_a41ce6892c",
+   "file": "src__main__java__org__apache__commons__compress__archivers__zip__ZipArchiveInputStream.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-11797_0e14d6a42c",
+   "file": "pdfbox__src__main__java__org__apache__pdfbox__cos__COSArray.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-18389_46de5d01ae",
+   "file": "enterprise__security__src__main__java__org__neo4j__server__security__enterprise__auth__LdapRealm.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-19859_e243e73e40",
+   "file": "main__src__com__google__refine__importing__ImportingUtilities.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "untrusted input reaches SQL query (via httpGet)",
+    "untrusted input reaches file path (via name)",
+    "untrusted input reaches file path (via prefix, suffix)"
+   ]
+  },
+  {
+   "cve_dir": "CVE-2019-10173_f38a1da3ae",
+   "file": "xstream__src__java__com__thoughtworks__xstream__XStream.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2021-29425_2736b6fe0b",
+   "file": "src__main__java__org__apache__commons__io__FilenameUtils.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "PDFBOX-3341_c90825da4d",
+   "file": "pdfbox__src__main__java__org__apache__pdfbox__pdmodel__encryption__StandardSecurityHandler.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "ECB cipher mode (leaks patterns)"
+   ]
+  },
+  {
+   "cve_dir": "_4ed2dab8bb",
+   "file": "src__main__java__de__intevation__lada__importer__laf__LafObjectMapper.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_91e1f834bf",
+   "file": "hbase-server__src__main__java__org__apache__hadoop__hbase__tool__Canary.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "predictable random number"
+   ]
+  },
+  {
+   "cve_dir": "_a33893fc7e",
+   "file": "asn1__ber__src__main__java__org__apache__directory__shared__asn1__ber__tlv__Value.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__hazelcast__HZTable.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__utils__KVObject.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e1573f6e8d",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMSCM.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e5422efa5c",
+   "file": "src__main__java__org__apache__commons__dbcp2__PStmtKey.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e8dedb3de4",
+   "file": "indexing-service__src__main__java__org__apache__druid__indexing__common__task__HadoopIndexTask.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ff0fd609e0",
+   "file": "src__main__java__net__sf__xslthl__Config.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_662cb8599d",
+   "file": "modules__http-servlet__src__main__java__org__glassfish__grizzly__servlet__ApplicationDispatcher.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_a8f5fa3225",
+   "file": "src__main__java__com__puppycrawl__tools__checkstyle__checks__javadoc__AbstractJavadocCheck.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__service__impl__MedicalRecordServiceImpl.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_58e4c4c843",
+   "file": "backend__manager__modules__uutils__src__main__java__org__ovirt__engine__core__uutils__ssh__SSHDialog.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_578ca16e86",
+   "file": "backend__manager__modules__bll__src__main__java__org__ovirt__engine__core__bll__SearchQuery.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1002200_58bc24e465",
+   "file": "src__main__java__org__codehaus__plexus__archiver__AbstractUnArchiver.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_8026f7b2a9",
+   "file": "core__src__main__java__hudson__ExtensionList.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1ecc64122b",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMChangeLogSet.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-20157_6a0d7d56e4",
+   "file": "main__src__com__google__refine__importers__XmlImporter.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000864_73afa0ca78",
+   "file": "core__src__main__java__hudson__scheduler__CronTab.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1999044_e5046911c5",
+   "file": "core__src__main__java__hudson__scheduler__CronTab.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000056_15f39fc49d",
+   "file": "src__main__java__hudson__tasks__junit__SuiteResult.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2013-4378_aacbc46151",
+   "file": "javamelody-core__src__main__java__net__bull__javamelody__HtmlSessionInformationsReport.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "APACHE-COMMONS-001_a080293da6",
+   "file": "src__main__java__org__apache__commons__compress__archivers__examples__Expander.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__topology__KVDevice.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_25331d1b07",
+   "file": "src__main__java__org__apache__commons__digester3__CallMethodRule.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_662cb8599d",
+   "file": "modules__grizzly__src__main__java__org__glassfish__grizzly__nio__AbstractNIOAsyncQueueWriter.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1ecc64122b",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMFileState.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-2162_fc2179cf1a",
+   "file": "core__src__main__java__com__opensymphony__xwork2__interceptor__I18nInterceptor.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-0116_1a668af7f1",
+   "file": "core__src__main__java__org__apache__struts2__interceptor__CookieInterceptor.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__ramcloud__RCTable.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000111_25f6afbb02",
+   "file": "src__main__java__hudson__scm__SubversionRepositoryStatus.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__hazelcast__HZMultiEntryOperation.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_5a0dd9b2be",
+   "file": "backend__manager__modules__compat__src__main__java__org__ovirt__engine__core__compat__Version.java",
+   "side": "before",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-6802_b15ab92770",
+   "file": "web__src__main__java__org__apache__shiro__web__util__WebUtils.java",
+   "side": "before",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000850_b9a7f6ad72",
+   "file": "retrofit__src__main__java__retrofit2__RequestBuilder.java",
+   "side": "before",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-18349_f5903fa564",
+   "file": "src__main__java__com__alibaba__fastjson__serializer__ObjectArrayCodec.java",
+   "side": "before",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-9878_e2d6e709c3",
+   "file": "spring-webmvc__src__main__java__org__springframework__web__servlet__ResourceServlet.java",
+   "side": "before",
+   "risk": 0.804,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-8152_e504880441",
+   "file": "src__main__java__org__apache__xml__security__stax__impl__processor__input__XMLSecurityInputProcessor.java",
+   "side": "before",
+   "risk": 0.803,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000089_3dfefdec1f",
+   "file": "src__main__java__org__jenkinsci__plugins__workflow__support__steps__build__BuildTriggerStepExecution.java",
+   "side": "before",
+   "risk": 0.803,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-8046_8f269e28fe",
+   "file": "spring-data-rest-webmvc__src__main__java__org__springframework__data__rest__webmvc__json__patch__PatchOperation.java",
+   "side": "before",
+   "risk": 0.8,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1324_2a2f1dc48e",
+   "file": "src__main__java__org__apache__commons__compress__archivers__zip__X0017_StrongEncryptionHeader.java",
+   "side": "before",
+   "risk": 0.795,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-8152_e504880441",
+   "file": "src__main__java__org__apache__xml__security__stax__impl__InputProcessorChainImpl.java",
+   "side": "before",
+   "risk": 0.793,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_c924796260",
+   "file": "backend__manager__modules__vdsbroker__src__main__java__org__ovirt__engine__core__vdsbroker__vdsbroker__SysprepHandler.java",
+   "side": "before",
+   "risk": 0.791,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_54153ade74",
+   "file": "src__main__java__simple2__representacionruta__Cable.java",
+   "side": "before",
+   "risk": 0.782,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_362abdf0ca",
+   "file": "src__main__java__com__puppycrawl__tools__checkstyle__api__AbstractFileSetCheck.java",
+   "side": "before",
+   "risk": 0.762,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000054_066cb43b44",
+   "file": "src__main__java__hudson__plugins__ccm__parser__CcmParser.java",
+   "side": "before",
+   "risk": 0.753,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e1573f6e8d",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMSCMRevisionState.java",
+   "side": "before",
+   "risk": 0.748,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-4172_ab6cbdc3da",
+   "file": "cas-client-core__src__main__java__org__jasig__cas__client__validation__Cas20ServiceTicketValidator.java",
+   "side": "before",
+   "risk": 0.744,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-12402_4ad5d80a62",
+   "file": "src__main__java__org__apache__commons__compress__archivers__zip__NioZipEncoding.java",
+   "side": "before",
+   "risk": 0.733,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000125_0d94dcef01",
+   "file": "src__main__java__org__primeframework__jwt__JWTDecoder.java",
+   "side": "before",
+   "risk": 0.731,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000531_abb0d47938",
+   "file": "src__main__java__org__primeframework__jwt__JWTDecoder.java",
+   "side": "before",
+   "risk": 0.72,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-4465_a0fdca138f",
+   "file": "core__src__main__java__com__opensymphony__xwork2__validator__validators__URLValidator.java",
+   "side": "before",
+   "risk": 0.712,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-8738_554b9dddb0",
+   "file": "core__src__main__java__com__opensymphony__xwork2__validator__validators__URLValidator.java",
+   "side": "before",
+   "risk": 0.711,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-1831_d832747d64",
+   "file": "xwork-core__src__main__java__com__opensymphony__xwork2__security__DefaultExcludedPatternsChecker.java",
+   "side": "before",
+   "risk": 0.708,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2020-1953_add7375cf3",
+   "file": "src__main__java__org__apache__commons__configuration2__YAMLConfiguration.java",
+   "side": "before",
+   "risk": 0.692,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_312a088240",
+   "file": "sketches__src__main__java__com__yahoo__sketches__theta__JaccardSimilarity.java",
+   "side": "before",
+   "risk": 0.685,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1431636cba",
+   "file": "frontend__webadmin__modules__webadmin__src__main__java__org__ovirt__engine__ui__webadmin__widget__table__cell__VmStatusCell.java",
+   "side": "before",
+   "risk": 0.683,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-0225_88d89d6523",
+   "file": "jspwiki-main__src__main__java__org__apache__wiki__url__DefaultURLConstructor.java",
+   "side": "before",
+   "risk": 0.652,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1431636cba",
+   "file": "backend__manager__modules__compat__src__main__java__org__ovirt__engine__core__compat__WindowsJavaTimezoneMapping.java",
+   "side": "before",
+   "risk": 0.63,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-17201_f5574bfe28",
+   "file": "src__main__java__org__apache__commons__imaging__formats__rgbe__RgbeInfo.java",
+   "side": "before",
+   "risk": 0.583,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000487_b38a1b3a43",
+   "file": "src__main__java__org__codehaus__plexus__util__cli__shell__BourneShell.java",
+   "side": "before",
+   "risk": 0.549,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2020-1695_acf15f2a80",
+   "file": "resteasy-core__src__main__java__org__jboss__resteasy__plugins__delegates__MediaTypeHeaderDelegate.java",
+   "side": "before",
+   "risk": 0.539,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000207_4c6584306b",
+   "file": "modules__swagger-parser__src__main__java__io__swagger__parser__util__DeserializationUtils.java",
+   "side": "before",
+   "risk": 0.532,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-20227_df15a4d7a8",
+   "file": "util__src__main__java__org__eclipse__rdf4j__common__io__ZipUtil.java",
+   "side": "before",
+   "risk": 0.467,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-3775_daeedbe499",
+   "file": "server__src__main__java__org__cloudfoundry__identity__uaa__security__ScimUserSelfUpdateAllowed.java",
+   "side": "before",
+   "risk": 0.374,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-4977_fff77d3fea",
+   "file": "spring-security-oauth2__src__main__java__org__springframework__security__oauth2__provider__endpoint__SpelView.java",
+   "side": "before",
+   "risk": 0.372,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "_3d3009db9b",
+   "file": "core__src__main__java__hudson__util__Service.java",
+   "side": "before",
+   "risk": 0.278,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000854_30cad23a8f",
+   "file": "esigate-core__src__main__java__org__esigate__xml__XsltRenderer.java",
+   "side": "before",
+   "risk": 0.27,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-4172_ab6cbdc3da",
+   "file": "cas-client-core__src__main__java__org__jasig__cas__client__validation__AbstractUrlBasedTicketValidator.java",
+   "side": "before",
+   "risk": 0.246,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2013-5960_b7cbc53f9c",
+   "file": "src__main__java__org__owasp__esapi__codecs__PercentCodec.java",
+   "side": "before",
+   "risk": 0.202,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "_54153ade74",
+   "file": "src__main__java__simple2__representacionruta__Bus.java",
+   "side": "after",
+   "risk": 0.979,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63e2c42f4c",
+   "file": "src__main__java__render__quantifyit__statistics__descriptive__Summary.java",
+   "side": "after",
+   "risk": 0.977,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000056_15f39fc49d",
+   "file": "src__main__java__hudson__tasks__junit__XMLEntityResolver.java",
+   "side": "after",
+   "risk": 0.972,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_578ca16e86",
+   "file": "backend__manager__modules__bll__src__main__java__org__ovirt__engine__core__bll__QueryData.java",
+   "side": "after",
+   "risk": 0.97,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-11272_b2d4fec361",
+   "file": "core__src__main__java__org__springframework__security__authentication__encoding__PlaintextPasswordEncoder.java",
+   "side": "after",
+   "risk": 0.959,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__dto__MedicalRecordAddDto.java",
+   "side": "after",
+   "risk": 0.953,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000111_25f6afbb02",
+   "file": "src__main__java__hudson__scm__SubversionStatus.java",
+   "side": "after",
+   "risk": 0.951,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_85602e35e3",
+   "file": "src__main__java__javax__servlet__HttpConstraintElement.java",
+   "side": "after",
+   "risk": 0.943,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_39a53a830d",
+   "file": "gov.usgs.warc.iridium.sbd.decoder__src__main__java__gov__usgs__warc__iridium__sbd__decoder__parser__elements__Payload.java",
+   "side": "after",
+   "risk": 0.941,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_aa00448087",
+   "file": "api__src__main__java__org__everit__token__api__dto__Token.java",
+   "side": "after",
+   "risk": 0.938,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_5195814fe7",
+   "file": "src__main__java__com__morgan__foodmart__database__EmployeeDatabaseException.java",
+   "side": "after",
+   "risk": 0.936,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__dto__MedicalRecordEditDto.java",
+   "side": "after",
+   "risk": 0.931,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-8046_8f269e28fe",
+   "file": "spring-data-rest-webmvc__src__main__java__org__springframework__data__rest__webmvc__json__patch__AddOperation.java",
+   "side": "after",
+   "risk": 0.931,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__dto__MedicalRecordAddForEmpClinicDto.java",
+   "side": "after",
+   "risk": 0.929,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-8152_e504880441",
+   "file": "src__main__java__org__apache__xml__security__stax__ext__InputProcessorChain.java",
+   "side": "after",
+   "risk": 0.92,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_f2c79e8b51",
+   "file": "src__main__java__org__semux__util__FileUtil.java",
+   "side": "after",
+   "risk": 0.89,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_68b300173f",
+   "file": "hbase-server__src__main__java__org__apache__hadoop__hbase__http__jmx__JMXJsonServlet.java",
+   "side": "after",
+   "risk": 0.883,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "untrusted input reaches HTML output (via jsonpcb, writer)",
+    "untrusted input reaches HTML output (via writer)"
+   ]
+  },
+  {
+   "cve_dir": "_5195814fe7",
+   "file": "src__main__java__com__morgan__foodmart__database__EmployeeDetails.java",
+   "side": "after",
+   "risk": 0.881,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-15801_c70b65c5df",
+   "file": "oauth2__oauth2-jose__src__main__java__org__springframework__security__oauth2__jwt__JwtIssuerValidator.java",
+   "side": "after",
+   "risk": 0.867,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_173c94658e",
+   "file": "server__zanata-model__src__main__java__org__zanata__model__HSimpleComment.java",
+   "side": "after",
+   "risk": 0.819,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_7b45b102af",
+   "file": "src__main__java__Ropa__Prenda.java",
+   "side": "after",
+   "risk": 0.813,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_aa00448087",
+   "file": "entity__src__main__java__org__everit__token__entity__TokenEntity.java",
+   "side": "after",
+   "risk": 0.811,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_8f1315a710",
+   "file": "frontend__webadmin__modules__uicommonweb__src__main__java__org__ovirt__engine__ui__uicommonweb__models__ConsolesBase.java",
+   "side": "after",
+   "risk": 0.81,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_9825e46116",
+   "file": "src__main__java__com__mycompany__exec__ScriptParameters.java",
+   "side": "after",
+   "risk": 0.808,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_173c94658e",
+   "file": "server__zanata-model__src__main__java__org__zanata__model__HPersonEmailValidationKey.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_8ccc59d673",
+   "file": "src__main__java__com__parkit__parkingsystem__model__Ticket.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__hazelcast__HZMultiEntryOperation.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_36a8131ead",
+   "file": "drools-planner-examples__src__main__java__org__drools__planner__examples__pas__domain__Patient.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__ramcloud__RCTable.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_a8f5fa3225",
+   "file": "src__main__java__com__puppycrawl__tools__checkstyle__checks__javadoc__JavadocNodeImpl.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__topology__KVDevice.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-17202_6a79d35d66",
+   "file": "src__main__java__org__apache__commons__imaging__formats__jpeg__decoder__JpegDecoder.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1431636cba",
+   "file": "backend__manager__modules__vdsbroker__src__main__java__org__ovirt__engine__core__vdsbroker__vdsbroker__VmInfoBuilderBase.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_173c94658e",
+   "file": "server__zanata-model__src__main__java__org__zanata__model__HDocumentHistory.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-10006_7313931dc3",
+   "file": "src__main__java__org__owasp__validator__html__scan__MagicSAXFilter.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2013-2186_163a6061fb",
+   "file": "src__main__java__org__apache__commons__fileupload__disk__DiskFileItem.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-0050_c61ff05b32",
+   "file": "src__main__java__org__apache__commons__fileupload__FileUploadBase.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-0050_c61ff05b32",
+   "file": "src__main__java__org__apache__commons__fileupload__MultipartStream.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-0263_7d19340bcd",
+   "file": "camel-core__src__main__java__org__apache__camel__converter__jaxp__XmlConverter.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-0264_1df559649a",
+   "file": "camel-core__src__main__java__org__apache__camel__builder__xml__XPathBuilder.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-6748_4edb78991f",
+   "file": "src__main__java__org__jsoup__parser__TokeniserState.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-3081_f238cf4f10",
+   "file": "core__src__main__java__com__opensymphony__xwork2__ognl__OgnlUtil.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "untrusted input reaches SQL query (via tree)"
+   ]
+  },
+  {
+   "cve_dir": "CVE-2016-3720_f0f19a4c92",
+   "file": "src__main__java__com__fasterxml__jackson__dataformat__xml__XmlFactory.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-4436_237432512d",
+   "file": "core__src__main__java__org__apache__struts2__dispatcher__mapper__DefaultActionMapper.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-6798_fb2719e829",
+   "file": "bundles__extensions__xss__src__main__java__org__apache__sling__xss__impl__XSSAPIImpl.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-7051_eeff2c312e",
+   "file": "src__main__java__com__fasterxml__jackson__dataformat__xml__XmlFactory.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000355_701ea95a52",
+   "file": "core__src__main__java__hudson__util__XStream2.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000487_b38a1b3a43",
+   "file": "src__main__java__org__codehaus__plexus__util__cli__Commandline.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000487_b38a1b3a43",
+   "file": "src__main__java__org__codehaus__plexus__util__cli__shell__Shell.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-15717_ec6764d165",
+   "file": "src__main__java__org__apache__sling__xss__impl__XSSAPIImpl.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-5662_660ef628d6",
+   "file": "batik-dom__src__main__java__org__apache__batik__dom__util__SAXDocumentFactory.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000820_45bc09c8bd",
+   "file": "src__main__java__apoc__load__Xml.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000865_0cd7ec12b7",
+   "file": "src__main__java__org__kohsuke__groovy__sandbox__SandboxTransformer.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1002201_759b72f33b",
+   "file": "src__main__java__org__zeroturnaround__zip__ZipUtil.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-11771_a41ce6892c",
+   "file": "src__main__java__org__apache__commons__compress__archivers__zip__ZipArchiveInputStream.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-11797_0e14d6a42c",
+   "file": "pdfbox__src__main__java__org__apache__pdfbox__cos__COSArray.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-18389_46de5d01ae",
+   "file": "enterprise__security__src__main__java__org__neo4j__server__security__enterprise__auth__LdapRealm.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-19859_e243e73e40",
+   "file": "main__src__com__google__refine__importing__ImportingUtilities.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "untrusted input reaches SQL query (via httpGet)",
+    "untrusted input reaches file path (via name)",
+    "untrusted input reaches file path (via prefix, suffix)"
+   ]
+  },
+  {
+   "cve_dir": "CVE-2019-10173_f38a1da3ae",
+   "file": "xstream__src__java__com__thoughtworks__xstream__XStream.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2021-29425_2736b6fe0b",
+   "file": "src__main__java__org__apache__commons__io__FilenameUtils.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "PDFBOX-3341_c90825da4d",
+   "file": "pdfbox__src__main__java__org__apache__pdfbox__pdmodel__encryption__StandardSecurityHandler.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "ECB cipher mode (leaks patterns)"
+   ]
+  },
+  {
+   "cve_dir": "_4ed2dab8bb",
+   "file": "src__main__java__de__intevation__lada__importer__laf__LafObjectMapper.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_662cb8599d",
+   "file": "modules__http-servlet__src__main__java__org__glassfish__grizzly__servlet__ApplicationDispatcher.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_91e1f834bf",
+   "file": "hbase-server__src__main__java__org__apache__hadoop__hbase__tool__Canary.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": true,
+   "review": false,
+   "findings": [
+    "predictable random number"
+   ]
+  },
+  {
+   "cve_dir": "_a33893fc7e",
+   "file": "asn1__ber__src__main__java__org__apache__directory__shared__asn1__ber__tlv__Value.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__hazelcast__HZTable.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ce7e7f8e89",
+   "file": "src__main__java__net__onrc__onos__core__datastore__utils__KVObject.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e1573f6e8d",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMSCM.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e5422efa5c",
+   "file": "src__main__java__org__apache__commons__dbcp2__PStmtKey.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e8dedb3de4",
+   "file": "indexing-service__src__main__java__org__apache__druid__indexing__common__task__HadoopIndexTask.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_ff0fd609e0",
+   "file": "src__main__java__net__sf__xslthl__Config.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_a8f5fa3225",
+   "file": "src__main__java__com__puppycrawl__tools__checkstyle__checks__javadoc__AbstractJavadocCheck.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_63b35e3ad0",
+   "file": "src__main__java__vn__mavn__patientservice__service__impl__MedicalRecordServiceImpl.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_58e4c4c843",
+   "file": "backend__manager__modules__uutils__src__main__java__org__ovirt__engine__core__uutils__ssh__SSHDialog.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_578ca16e86",
+   "file": "backend__manager__modules__bll__src__main__java__org__ovirt__engine__core__bll__SearchQuery.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1002200_58bc24e465",
+   "file": "src__main__java__org__codehaus__plexus__archiver__AbstractUnArchiver.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-5253_845eccb648",
+   "file": "rt__rs__security__sso__saml__src__main__java__org__apache__cxf__rs__security__saml__sso__SAMLSSOResponseValidator.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_8026f7b2a9",
+   "file": "core__src__main__java__hudson__ExtensionList.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1ecc64122b",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMChangeLogSet.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-20157_6a0d7d56e4",
+   "file": "main__src__com__google__refine__importers__XmlImporter.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000864_73afa0ca78",
+   "file": "core__src__main__java__hudson__scheduler__CronTab.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1999044_e5046911c5",
+   "file": "core__src__main__java__hudson__scheduler__CronTab.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000056_15f39fc49d",
+   "file": "src__main__java__hudson__tasks__junit__SuiteResult.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2013-4378_aacbc46151",
+   "file": "javamelody-core__src__main__java__net__bull__javamelody__HtmlSessionInformationsReport.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "APACHE-COMMONS-001_a080293da6",
+   "file": "src__main__java__org__apache__commons__compress__archivers__examples__Expander.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_25331d1b07",
+   "file": "src__main__java__org__apache__commons__digester3__CallMethodRule.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_662cb8599d",
+   "file": "modules__grizzly__src__main__java__org__glassfish__grizzly__nio__AbstractNIOAsyncQueueWriter.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1ecc64122b",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMFileState.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-2162_fc2179cf1a",
+   "file": "core__src__main__java__com__opensymphony__xwork2__interceptor__I18nInterceptor.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-0116_1a668af7f1",
+   "file": "core__src__main__java__org__apache__struts2__interceptor__CookieInterceptor.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000111_25f6afbb02",
+   "file": "src__main__java__hudson__scm__SubversionRepositoryStatus.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_5a0dd9b2be",
+   "file": "backend__manager__modules__compat__src__main__java__org__ovirt__engine__core__compat__Version.java",
+   "side": "after",
+   "risk": 0.806,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-6802_b15ab92770",
+   "file": "web__src__main__java__org__apache__shiro__web__util__WebUtils.java",
+   "side": "after",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_a4f7277a15",
+   "file": "core__src__main__java__com__adobe__aem__guides__wknd__core__components__impl__BylineImpl.java",
+   "side": "after",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000850_b9a7f6ad72",
+   "file": "retrofit__src__main__java__retrofit2__RequestBuilder.java",
+   "side": "after",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-18349_f5903fa564",
+   "file": "src__main__java__com__alibaba__fastjson__serializer__ObjectArrayCodec.java",
+   "side": "after",
+   "risk": 0.805,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-9878_e2d6e709c3",
+   "file": "spring-webmvc__src__main__java__org__springframework__web__servlet__ResourceServlet.java",
+   "side": "after",
+   "risk": 0.804,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-8152_e504880441",
+   "file": "src__main__java__org__apache__xml__security__stax__impl__processor__input__XMLSecurityInputProcessor.java",
+   "side": "after",
+   "risk": 0.803,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000089_3dfefdec1f",
+   "file": "src__main__java__org__jenkinsci__plugins__workflow__support__steps__build__BuildTriggerStepExecution.java",
+   "side": "after",
+   "risk": 0.803,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-8152_e504880441",
+   "file": "src__main__java__org__apache__xml__security__stax__impl__InputProcessorChainImpl.java",
+   "side": "after",
+   "risk": 0.802,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-8046_8f269e28fe",
+   "file": "spring-data-rest-webmvc__src__main__java__org__springframework__data__rest__webmvc__json__patch__PatchOperation.java",
+   "side": "after",
+   "risk": 0.801,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1324_2a2f1dc48e",
+   "file": "src__main__java__org__apache__commons__compress__archivers__zip__X0017_StrongEncryptionHeader.java",
+   "side": "after",
+   "risk": 0.795,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_c924796260",
+   "file": "backend__manager__modules__vdsbroker__src__main__java__org__ovirt__engine__core__vdsbroker__vdsbroker__SysprepHandler.java",
+   "side": "after",
+   "risk": 0.791,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_54153ade74",
+   "file": "src__main__java__simple2__representacionruta__Cable.java",
+   "side": "after",
+   "risk": 0.782,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_362abdf0ca",
+   "file": "src__main__java__com__puppycrawl__tools__checkstyle__api__AbstractFileSetCheck.java",
+   "side": "after",
+   "risk": 0.759,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000054_066cb43b44",
+   "file": "src__main__java__hudson__plugins__ccm__parser__CcmParser.java",
+   "side": "after",
+   "risk": 0.753,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000615_1a783729a1",
+   "file": "protocols__ovsdb__rfc__src__main__java__org__onosproject__ovsdb__rfc__utils__VersionUtil.java",
+   "side": "after",
+   "risk": 0.75,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-12402_4ad5d80a62",
+   "file": "src__main__java__org__apache__commons__compress__archivers__zip__NioZipEncoding.java",
+   "side": "after",
+   "risk": 0.749,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_e1573f6e8d",
+   "file": "src__main__java__org__jenkinsci__plugins__IBM_zOS_Connector__SCLMSCMRevisionState.java",
+   "side": "after",
+   "risk": 0.748,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-4172_ab6cbdc3da",
+   "file": "cas-client-core__src__main__java__org__jasig__cas__client__validation__Cas20ServiceTicketValidator.java",
+   "side": "after",
+   "risk": 0.744,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000531_abb0d47938",
+   "file": "src__main__java__org__primeframework__jwt__JWTDecoder.java",
+   "side": "after",
+   "risk": 0.722,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000125_0d94dcef01",
+   "file": "src__main__java__org__primeframework__jwt__JWTDecoder.java",
+   "side": "after",
+   "risk": 0.722,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2015-1831_d832747d64",
+   "file": "xwork-core__src__main__java__com__opensymphony__xwork2__security__DefaultExcludedPatternsChecker.java",
+   "side": "after",
+   "risk": 0.717,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-4465_a0fdca138f",
+   "file": "core__src__main__java__com__opensymphony__xwork2__validator__validators__URLValidator.java",
+   "side": "after",
+   "risk": 0.712,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-8738_554b9dddb0",
+   "file": "core__src__main__java__com__opensymphony__xwork2__validator__validators__URLValidator.java",
+   "side": "after",
+   "risk": 0.711,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1431636cba",
+   "file": "frontend__webadmin__modules__webadmin__src__main__java__org__ovirt__engine__ui__webadmin__widget__table__cell__VmStatusCell.java",
+   "side": "after",
+   "risk": 0.683,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_312a088240",
+   "file": "sketches__src__main__java__com__yahoo__sketches__theta__JaccardSimilarity.java",
+   "side": "after",
+   "risk": 0.683,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-0225_88d89d6523",
+   "file": "jspwiki-main__src__main__java__org__apache__wiki__url__DefaultURLConstructor.java",
+   "side": "after",
+   "risk": 0.652,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2020-1953_add7375cf3",
+   "file": "src__main__java__org__apache__commons__configuration2__YAMLConfiguration.java",
+   "side": "after",
+   "risk": 0.651,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "_1431636cba",
+   "file": "backend__manager__modules__compat__src__main__java__org__ovirt__engine__core__compat__WindowsJavaTimezoneMapping.java",
+   "side": "after",
+   "risk": 0.608,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-17201_f5574bfe28",
+   "file": "src__main__java__org__apache__commons__imaging__formats__rgbe__RgbeInfo.java",
+   "side": "after",
+   "risk": 0.605,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2020-1695_acf15f2a80",
+   "file": "resteasy-core__src__main__java__org__jboss__resteasy__plugins__delegates__MediaTypeHeaderDelegate.java",
+   "side": "after",
+   "risk": 0.54,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000207_4c6584306b",
+   "file": "modules__swagger-parser__src__main__java__io__swagger__parser__util__DeserializationUtils.java",
+   "side": "after",
+   "risk": 0.529,
+   "flagged": false,
+   "review": true,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-20227_df15a4d7a8",
+   "file": "util__src__main__java__org__eclipse__rdf4j__common__io__ZipUtil.java",
+   "side": "after",
+   "risk": 0.446,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2019-3775_daeedbe499",
+   "file": "server__src__main__java__org__cloudfoundry__identity__uaa__security__ScimUserSelfUpdateAllowed.java",
+   "side": "after",
+   "risk": 0.379,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2017-1000487_b38a1b3a43",
+   "file": "src__main__java__org__codehaus__plexus__util__cli__shell__BourneShell.java",
+   "side": "after",
+   "risk": 0.373,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-7809_1f301038a7",
+   "file": "core__src__main__java__org__apache__struts2__util__TokenHelper.java",
+   "side": "after",
+   "risk": 0.312,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2016-4977_fff77d3fea",
+   "file": "spring-security-oauth2__src__main__java__org__springframework__security__oauth2__provider__endpoint__SpelView.java",
+   "side": "after",
+   "risk": 0.312,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "_3d3009db9b",
+   "file": "core__src__main__java__hudson__util__Service.java",
+   "side": "after",
+   "risk": 0.28,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2018-1000854_30cad23a8f",
+   "file": "esigate-core__src__main__java__org__esigate__xml__XsltRenderer.java",
+   "side": "after",
+   "risk": 0.26,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2014-4172_ab6cbdc3da",
+   "file": "cas-client-core__src__main__java__org__jasig__cas__client__validation__AbstractUrlBasedTicketValidator.java",
+   "side": "after",
+   "risk": 0.245,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  },
+  {
+   "cve_dir": "CVE-2013-5960_b7cbc53f9c",
+   "file": "src__main__java__org__owasp__esapi__codecs__PercentCodec.java",
+   "side": "after",
+   "risk": 0.217,
+   "flagged": false,
+   "review": false,
+   "findings": []
+  }
+ ],
+ "vul4j_meta": {
+  "_aa00448087": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/everit-org-archive/token"
+  },
+  "CVE-2019-3775_daeedbe499": {
+   "cve": "CVE-2019-3775",
+   "cwe_id": "CWE-287",
+   "cwe_name": "Improper Authentication",
+   "repo": "https://github.com/cloudfoundry/uaa"
+  },
+  "CVE-2014-0050_c61ff05b32": {
+   "cve": "CVE-2014-0050",
+   "cwe_id": "CWE-264",
+   "cwe_name": "Permissions, Privileges, and Access Controls",
+   "repo": "https://github.com/apache/commons-fileupload"
+  },
+  "CVE-2018-20157_6a0d7d56e4": {
+   "cve": "CVE-2018-20157",
+   "cwe_id": "CWE-611",
+   "cwe_name": "Improper Restriction of XML External Entity Reference",
+   "repo": "https://github.com/OpenRefine/OpenRefine"
+  },
+  "CVE-2018-1000056_15f39fc49d": {
+   "cve": "CVE-2018-1000056",
+   "cwe_id": "CWE-918",
+   "cwe_name": "Server-Side Request Forgery (SSRF)",
+   "repo": "https://github.com/jenkinsci/junit-plugin"
+  },
+  "CVE-2016-3081_f238cf4f10": {
+   "cve": "CVE-2016-3081",
+   "cwe_id": "CWE-77",
+   "cwe_name": "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
+   "repo": "https://github.com/apache/struts"
+  },
+  "CVE-2017-1000487_b38a1b3a43": {
+   "cve": "CVE-2017-1000487",
+   "cwe_id": "CWE-78",
+   "cwe_name": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+   "repo": "https://github.com/codehaus-plexus/plexus-utils"
+  },
+  "_39a53a830d": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/usgs/warc-iridium-sbd-decoder"
+  },
+  "CVE-2016-10006_7313931dc3": {
+   "cve": "CVE-2016-10006",
+   "cwe_id": "CWE-79",
+   "cwe_name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+   "repo": "https://github.com/nahsra/antisamy"
+  },
+  "APACHE-COMMONS-001_a080293da6": {
+   "cve": "APACHE-COMMONS-001",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/commons-compress"
+  },
+  "_e5422efa5c": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/apache/commons-dbcp"
+  },
+  "CVE-2018-11797_0e14d6a42c": {
+   "cve": "CVE-2018-11797",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/pdfbox"
+  },
+  "_4ed2dab8bb": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/OpenBfS/lada-server"
+  },
+  "CVE-2016-6802_b15ab92770": {
+   "cve": "CVE-2016-6802",
+   "cwe_id": "CWE-284",
+   "cwe_name": "Improper Access Control",
+   "repo": "https://github.com/apache/shiro"
+  },
+  "_58e4c4c843": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/oVirt/ovirt-engine"
+  },
+  "CVE-2016-7051_eeff2c312e": {
+   "cve": "CVE-2016-7051",
+   "cwe_id": "CWE-611",
+   "cwe_name": "Improper Restriction of XML External Entity Reference",
+   "repo": "https://github.com/FasterXML/jackson-dataformat-xml"
+  },
+  "CVE-2018-1000125_0d94dcef01": {
+   "cve": "CVE-2018-1000125",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/inversoft/prime-jwt"
+  },
+  "CVE-2019-0225_88d89d6523": {
+   "cve": "CVE-2019-0225",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/apache/jspwiki"
+  },
+  "CVE-2018-17201_f5574bfe28": {
+   "cve": "CVE-2018-17201",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/apache/commons-imaging"
+  },
+  "CVE-2015-0263_7d19340bcd": {
+   "cve": "CVE-2015-0263",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/camel"
+  },
+  "CVE-2017-15717_ec6764d165": {
+   "cve": "CVE-2017-15717",
+   "cwe_id": "CWE-79",
+   "cwe_name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+   "repo": "https://github.com/apache/sling-org-apache-sling-xss"
+  },
+  "_a4f7277a15": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/Tavet/aem-first-steps"
+  },
+  "CVE-2020-1953_add7375cf3": {
+   "cve": "CVE-2020-1953",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/commons-configuration"
+  },
+  "CVE-2015-5253_845eccb648": {
+   "cve": "CVE-2015-5253",
+   "cwe_id": "CWE-264",
+   "cwe_name": "Permissions, Privileges, and Access Controls",
+   "repo": "https://github.com/apache/cxf"
+  },
+  "CVE-2016-8738_554b9dddb0": {
+   "cve": "CVE-2016-8738",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/apache/struts"
+  },
+  "CVE-2018-1000615_1a783729a1": {
+   "cve": "CVE-2018-1000615",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/opennetworkinglab/onos"
+  },
+  "_9825e46116": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/msultan2/java"
+  },
+  "CVE-2018-1999044_e5046911c5": {
+   "cve": "CVE-2018-1999044",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/jenkinsci/jenkins"
+  },
+  "_91e1f834bf": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/Forever-Xiao/hbase"
+  },
+  "CVE-2018-17202_6a79d35d66": {
+   "cve": "CVE-2018-17202",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/apache/commons-imaging"
+  },
+  "CVE-2018-1000531_abb0d47938": {
+   "cve": "CVE-2018-1000531",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/inversoft/prime-jwt"
+  },
+  "_362abdf0ca": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/carydy/checkstyle"
+  },
+  "CVE-2016-9878_e2d6e709c3": {
+   "cve": "CVE-2016-9878",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/spring-projects/spring-framework"
+  },
+  "_ce7e7f8e89": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/opennetworkinglab/spring-open"
+  },
+  "_7b45b102af": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/mnigliazzo/qmp-grupo10"
+  },
+  "_312a088240": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/apache/datasketches-java"
+  },
+  "CVE-2018-15801_c70b65c5df": {
+   "cve": "CVE-2018-15801",
+   "cwe_id": "CWE-345",
+   "cwe_name": "Insufficient Verification of Data Authenticity",
+   "repo": "https://github.com/spring-projects/spring-security"
+  },
+  "_25331d1b07": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/apache/commons-digester"
+  },
+  "_e8dedb3de4": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/mcbrewster/test"
+  },
+  "CVE-2013-5960_b7cbc53f9c": {
+   "cve": "CVE-2013-5960",
+   "cwe_id": "CWE-310",
+   "cwe_name": "Cryptographic Issues",
+   "repo": "https://github.com/ESAPI/esapi-java-legacy"
+  },
+  "_68b300173f": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/wxb9027/hbase"
+  },
+  "CVE-2018-1000865_0cd7ec12b7": {
+   "cve": "CVE-2018-1000865",
+   "cwe_id": "CWE-269",
+   "cwe_name": "Improper Privilege Management",
+   "repo": "https://github.com/jenkinsci/groovy-sandbox"
+  },
+  "_a8f5fa3225": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/carydy/checkstyle"
+  },
+  "CVE-2018-20227_df15a4d7a8": {
+   "cve": "CVE-2018-20227",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/eclipse/rdf4j"
+  },
+  "_36a8131ead": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/kiegroup/optaplanner"
+  },
+  "CVE-2019-10173_f38a1da3ae": {
+   "cve": "CVE-2019-10173",
+   "cwe_id": "CWE-502",
+   "cwe_name": "Deserialization of Untrusted Data",
+   "repo": "https://github.com/x-stream/xstream"
+  },
+  "CVE-2018-1000089_3dfefdec1f": {
+   "cve": "CVE-2018-1000089",
+   "cwe_id": "CWE-532",
+   "cwe_name": "Insertion of Sensitive Information into Log File",
+   "repo": "https://github.com/jenkinsci/pipeline-build-step-plugin"
+  },
+  "CVE-2021-29425_2736b6fe0b": {
+   "cve": "CVE-2021-29425",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/apache/commons-io"
+  },
+  "CVE-2016-4465_a0fdca138f": {
+   "cve": "CVE-2016-4465",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/apache/struts"
+  },
+  "CVE-2016-3720_f0f19a4c92": {
+   "cve": "CVE-2016-3720",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/FasterXML/jackson-dataformat-xml"
+  },
+  "_662cb8599d": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/crashd/grizzly"
+  },
+  "CVE-2017-8046_8f269e28fe": {
+   "cve": "CVE-2017-8046",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/spring-projects/spring-data-rest"
+  },
+  "CVE-2019-11272_b2d4fec361": {
+   "cve": "CVE-2019-11272",
+   "cwe_id": "CWE-522",
+   "cwe_name": "Insufficiently Protected Credentials",
+   "repo": "https://github.com/spring-projects/spring-security"
+  },
+  "CVE-2013-4378_aacbc46151": {
+   "cve": "CVE-2013-4378",
+   "cwe_id": "CWE-79",
+   "cwe_name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+   "repo": "https://github.com/javamelody/javamelody"
+  },
+  "_f2c79e8b51": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/semuxproject/semux-core"
+  },
+  "CVE-2016-2162_fc2179cf1a": {
+   "cve": "CVE-2016-2162",
+   "cwe_id": "CWE-79",
+   "cwe_name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+   "repo": "https://github.com/apache/struts"
+  },
+  "CVE-2018-1000864_73afa0ca78": {
+   "cve": "CVE-2018-1000864",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/jenkinsci/jenkins"
+  },
+  "_1431636cba": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/oVirt/ovirt-engine"
+  },
+  "CVE-2018-1000054_066cb43b44": {
+   "cve": "CVE-2018-1000054",
+   "cwe_id": "CWE-918",
+   "cwe_name": "Server-Side Request Forgery (SSRF)",
+   "repo": "https://github.com/jenkinsci/ccm-plugin"
+  },
+  "CVE-2016-4436_237432512d": {
+   "cve": "CVE-2016-4436",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/struts"
+  },
+  "_8f1315a710": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/oVirt/ovirt-engine"
+  },
+  "_3d3009db9b": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/Davidunir/jenkinss"
+  },
+  "CVE-2018-19859_e243e73e40": {
+   "cve": "CVE-2018-19859",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/OpenRefine/OpenRefine"
+  },
+  "CVE-2014-0116_1a668af7f1": {
+   "cve": "CVE-2014-0116",
+   "cwe_id": "CWE-264",
+   "cwe_name": "Permissions, Privileges, and Access Controls",
+   "repo": "https://github.com/bqcuong/vul4j"
+  },
+  "CVE-2014-4172_ab6cbdc3da": {
+   "cve": "CVE-2014-4172",
+   "cwe_id": "CWE-74",
+   "cwe_name": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')",
+   "repo": "https://github.com/apereo/java-cas-client"
+  },
+  "_ff0fd609e0": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/innovimax/xslthl"
+  },
+  "CVE-2014-8152_e504880441": {
+   "cve": "CVE-2014-8152",
+   "cwe_id": "CWE-254",
+   "cwe_name": "7PK - Security Features",
+   "repo": "https://github.com/apache/santuario-java"
+  },
+  "CVE-2015-0264_1df559649a": {
+   "cve": "CVE-2015-0264",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/camel"
+  },
+  "CVE-2017-1000355_701ea95a52": {
+   "cve": "CVE-2017-1000355",
+   "cwe_id": "CWE-502",
+   "cwe_name": "Deserialization of Untrusted Data",
+   "repo": "https://github.com/jenkinsci/jenkins"
+  },
+  "_e1573f6e8d": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/jenkinsci/zos-connector-plugin"
+  },
+  "CVE-2016-6798_fb2719e829": {
+   "cve": "CVE-2016-6798",
+   "cwe_id": "CWE-611",
+   "cwe_name": "Improper Restriction of XML External Entity Reference",
+   "repo": "https://github.com/tuhh-softsec/Vul4J"
+  },
+  "CVE-2019-12402_4ad5d80a62": {
+   "cve": "CVE-2019-12402",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/apache/commons-compress"
+  },
+  "_63b35e3ad0": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/tuanpmt38/test-specification"
+  },
+  "_a33893fc7e": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/apache/directory-ldap-api"
+  },
+  "_1ecc64122b": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/jenkinsci/zos-connector-plugin"
+  },
+  "_5a0dd9b2be": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/oVirt/ovirt-engine"
+  },
+  "CVE-2013-2186_163a6061fb": {
+   "cve": "CVE-2013-2186",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/apache/commons-fileupload"
+  },
+  "CVE-2017-1000207_4c6584306b": {
+   "cve": "CVE-2017-1000207",
+   "cwe_id": "CWE-502",
+   "cwe_name": "Deserialization of Untrusted Data",
+   "repo": "https://github.com/swagger-api/swagger-parser"
+  },
+  "CVE-2016-4977_fff77d3fea": {
+   "cve": "CVE-2016-4977",
+   "cwe_id": "CWE-19",
+   "cwe_name": "Data Processing Errors",
+   "repo": "https://github.com/spring-projects/spring-security-oauth"
+  },
+  "_8ccc59d673": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/hejoseph/Project4"
+  },
+  "CVE-2014-7809_1f301038a7": {
+   "cve": "CVE-2014-7809",
+   "cwe_id": "CWE-352",
+   "cwe_name": "Cross-Site Request Forgery (CSRF)",
+   "repo": "https://github.com/apache/struts"
+  },
+  "_c924796260": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/oVirt/ovirt-engine"
+  },
+  "_578ca16e86": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/halober/ovirt-engine"
+  },
+  "CVE-2018-11771_a41ce6892c": {
+   "cve": "CVE-2018-11771",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/apache/commons-compress"
+  },
+  "CVE-2017-18349_f5903fa564": {
+   "cve": "CVE-2017-18349",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/alibaba/fastjson"
+  },
+  "CVE-2015-6748_4edb78991f": {
+   "cve": "CVE-2015-6748",
+   "cwe_id": "CWE-79",
+   "cwe_name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+   "repo": "https://github.com/jhy/jsoup"
+  },
+  "_85602e35e3": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/JackyCJQ/servlet-api"
+  },
+  "_8026f7b2a9": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/jenkinsci/jenkins"
+  },
+  "CVE-2018-1000854_30cad23a8f": {
+   "cve": "CVE-2018-1000854",
+   "cwe_id": "CWE-74",
+   "cwe_name": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')",
+   "repo": "https://github.com/esigate/esigate"
+  },
+  "CVE-2017-5662_660ef628d6": {
+   "cve": "CVE-2017-5662",
+   "cwe_id": "CWE-611",
+   "cwe_name": "Improper Restriction of XML External Entity Reference",
+   "repo": "https://github.com/apache/xmlgraphics-batik"
+  },
+  "CVE-2018-1002201_759b72f33b": {
+   "cve": "CVE-2018-1002201",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/zeroturnaround/zt-zip"
+  },
+  "_54153ade74": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/albfernandez/simple2-java"
+  },
+  "CVE-2018-1002200_58bc24e465": {
+   "cve": "CVE-2018-1002200",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/codehaus-plexus/plexus-archiver"
+  },
+  "CVE-2018-1000850_b9a7f6ad72": {
+   "cve": "CVE-2018-1000850",
+   "cwe_id": "CWE-22",
+   "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+   "repo": "https://github.com/square/retrofit"
+  },
+  "_63e2c42f4c": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/fernandoracca/quantifyit"
+  },
+  "CVE-2020-1695_acf15f2a80": {
+   "cve": "CVE-2020-1695",
+   "cwe_id": "CWE-20",
+   "cwe_name": "Improper Input Validation",
+   "repo": "https://github.com/resteasy/Resteasy"
+  },
+  "CVE-2018-1324_2a2f1dc48e": {
+   "cve": "CVE-2018-1324",
+   "cwe_id": "CWE-835",
+   "cwe_name": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "repo": "https://github.com/apache/commons-compress"
+  },
+  "CVE-2018-1000820_45bc09c8bd": {
+   "cve": "CVE-2018-1000820",
+   "cwe_id": "CWE-611",
+   "cwe_name": "Improper Restriction of XML External Entity Reference",
+   "repo": "https://github.com/neo4j-contrib/neo4j-apoc-procedures"
+  },
+  "_5195814fe7": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/tmorgansl/foodmart"
+  },
+  "CVE-2018-1000111_25f6afbb02": {
+   "cve": "CVE-2018-1000111",
+   "cwe_id": "CWE-863",
+   "cwe_name": "Incorrect Authorization",
+   "repo": "https://github.com/jenkinsci/subversion-plugin"
+  },
+  "CVE-2018-18389_46de5d01ae": {
+   "cve": "CVE-2018-18389",
+   "cwe_id": "CWE-287",
+   "cwe_name": "Improper Authentication",
+   "repo": "https://github.com/neo4j/neo4j"
+  },
+  "PDFBOX-3341_c90825da4d": {
+   "cve": "PDFBOX-3341",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/bqcuong/vul4j"
+  },
+  "_173c94658e": {
+   "cve": "",
+   "cwe_id": "",
+   "cwe_name": "",
+   "repo": "https://github.com/zanata/zanata-platform"
+  },
+  "CVE-2015-1831_d832747d64": {
+   "cve": "CVE-2015-1831",
+   "cwe_id": "Not Mapping",
+   "cwe_name": "Not Mapping",
+   "repo": "https://github.com/apache/struts"
+  }
+ }
+}
