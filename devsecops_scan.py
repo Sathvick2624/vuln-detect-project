@@ -4,7 +4,7 @@ Version 1 - DevSecOps scanner for the command line and CI/CD (security-as-code).
 Scores Java files with the trained model and returns an exit code a CI/CD pipeline can act on.
 
   python devsecops_scan.py <file-or-folder> [more paths...] [--model out/model.joblib]
-                           [--threshold 0.5] [--report scan_report]
+                           [--threshold 0.5] [--report scan_report] [--sarif scan_report.sarif]
 
 Risk level : HIGH >= 0.75, MEDIUM >= 0.40, LOW below that.
 Threshold  : default = the value chosen during training (best F1 in cross-validation), stored in the model.
@@ -12,6 +12,8 @@ Hints      : for each flagged file the line numbers of the risky code and a sugg
 Fail rule  : a HIGH or MEDIUM finding from the parser-based analysis (javaflow.py) fails the file.
              The ML risk score is shown for prioritising. Files with only LOW warnings = "review".
              --mode score+evidence also requires risk >= threshold;  --strict fails on the model score alone.
+SARIF      : --sarif writes the findings in SARIF 2.1.0, the standard format for security tools. GitHub shows them in
+             the repository's Security > Code scanning tab and marks the exact lines in pull requests.
 Exit code  : 0 = pass (no file at or above the threshold)
              1 = fail (at least one file at or above the threshold)
              2 = error (model missing, no Java files, ...)
@@ -30,6 +32,32 @@ def java_files(paths):
             out.append(p)
     return sorted(set(out))
 
+SEVERITY = {"HIGH": ("error", "8.0"), "MEDIUM": ("warning", "5.5"), "LOW": ("note", "3.0")}
+
+def write_sarif(path, results, model_name):
+    """Findings -> SARIF 2.1.0 (one rule per kind of finding, one result per finding line)."""
+    rules, out = {}, []
+    for x in results:
+        uri = os.path.relpath(x["file"]).replace(os.sep, "/") if not os.path.relpath(x["file"]).startswith("..") else x["file"].replace(os.sep, "/")
+        for h in x["findings"]:
+            sev = h.get("severity", "MEDIUM")
+            cwe = (h.get("cwe") or "").strip()
+            rid = cwe if cwe else "VULN-" + "".join(c if c.isalnum() else "-" for c in h["finding"].lower())[:40].strip("-")
+            r = rules.setdefault(rid, {"id": rid, "name": h["finding"][:80], "shortDescription": {"text": h["finding"]},
+                                       "help": {"text": "Fix: " + h["fix"]},
+                                       "properties": {"tags": ["security"] + ([f"external/cwe/{cwe.lower()}"] if cwe else []),
+                                                      "security-severity": SEVERITY.get(sev, SEVERITY["MEDIUM"])[1]}})
+            if float(SEVERITY.get(sev, SEVERITY["MEDIUM"])[1]) > float(r["properties"]["security-severity"]):
+                r["properties"]["security-severity"] = SEVERITY[sev][1]
+            out.append({"ruleId": rid, "level": SEVERITY.get(sev, SEVERITY["MEDIUM"])[0],
+                        "message": {"text": f"{h['finding']} [{sev}]. Fix: {h['fix']} (file risk score {x['risk']:.2f})"},
+                        "locations": [{"physicalLocation": {"artifactLocation": {"uri": uri}, "region": {"startLine": max(1, int(h["line"] or 1))}}}]})
+    sarif = {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
+             "runs": [{"tool": {"driver": {"name": "ML Vulnerability Scanner", "version": "4.1", "informationUri": "https://owasp.org/www-project-benchmark/",
+                                           "rules": list(rules.values())}},
+                       "results": out, "properties": {"model": model_name}}]}
+    json.dump(sarif, open(path, "w"), indent=2)
+
 def main():
     ap = argparse.ArgumentParser(description="ML-based vulnerability scan for Java source files")
     ap.add_argument("paths", nargs="+")
@@ -37,6 +65,7 @@ def main():
     ap.add_argument("--threshold", type=float, default=None, help="default: value chosen during training")
     ap.add_argument("--report", default="scan_report")
     ap.add_argument("--strict", action="store_true", help="fail on the model score alone, even without line evidence")
+    ap.add_argument("--sarif", default=None, help="also write the findings as SARIF (for GitHub code scanning)")
     ap.add_argument("--mode", choices=["evidence", "score+evidence"], default=None, help="decision rule (default: evidence)")
     a = ap.parse_args()
 
@@ -78,6 +107,8 @@ def main():
                     md.write(f"| {h['line']} | {h.get('severity', 'MEDIUM')} | {h['finding']} | {h.get('cwe', '')} | {h['fix']} |\n")
                 md.write("\n")
         md.write("\nThe risk score is a model prediction, not proof. Flagged files need a human security review.\n")
+    if a.sarif:
+        write_sarif(a.sarif, results, summary["model"])
     return 1 if summary["flagged"] else 0
 
 if __name__ == "__main__":
