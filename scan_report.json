@@ -1,0 +1,64 @@
+{
+  "status": "FAIL",
+  "threshold": 0.5,
+  "model": "SVM (RBF)",
+  "strict": false,
+  "files_scanned": 1,
+  "flagged": 1,
+  "review": 0,
+  "high": 1,
+  "medium": 0,
+  "low": 0,
+  "results": [
+    {
+      "file": "mycode\\logincheck.java",
+      "risk": 0.995,
+      "level": "HIGH",
+      "flagged": true,
+      "review": false,
+      "signals": [
+        "SQL execution call",
+        "writes to HTTP response"
+      ],
+      "lines": 10,
+      "findings": [
+        {
+          "line": 8,
+          "finding": "hard-coded database password",
+          "fix": "Do not hard-code secrets; read them from configuration or a secrets manager.",
+          "severity": "MEDIUM",
+          "cwe": "CWE-798",
+          "type": "secret"
+        },
+        {
+          "line": 10,
+          "finding": "untrusted input reaches SQL query (\"SELECT * FROM users WHERE name='\" + use)",
+          "fix": "Use a PreparedStatement (or JPA parameters) with ? placeholders; never join input into SQL text.",
+          "severity": "HIGH",
+          "cwe": "CWE-89",
+          "type": "sql",
+          "origins": [
+            [
+              "mycode\\logincheck.java",
+              5
+            ]
+          ]
+        },
+        {
+          "line": 11,
+          "finding": "untrusted input reaches HTML response",
+          "fix": "Encode output first: ESAPI.encoder().encodeForHTML(value) or HtmlUtils.htmlEscape(value).",
+          "severity": "HIGH",
+          "cwe": "CWE-79",
+          "type": "xss",
+          "origins": [
+            [
+              "mycode\\logincheck.java",
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

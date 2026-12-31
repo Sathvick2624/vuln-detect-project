@@ -1,0 +1,8 @@
+# Versions used to build out/model.joblib and the parser (work on Python 3.11 - 3.15).
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+tree-sitter==0.27.0
+tree-sitter-java==0.23.5
