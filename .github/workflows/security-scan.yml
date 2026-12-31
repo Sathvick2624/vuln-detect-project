@@ -1,0 +1,45 @@
+# Security-as-code: every push / pull request that changes Java code is scanned by the ML model.
+name: ML security scan
+
+on:
+  push:
+    paths: ["**.java"]
+  pull_request:
+    paths: ["**.java"]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements-ci.txt
+
+      - name: Find changed Java files
+        id: changed
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="$(git rev-list --max-parents=0 HEAD)"; fi
+          git diff --name-only --diff-filter=AM "$BASE" HEAD -- '*.java' > changed.txt || true
+          echo "count=$(wc -l < changed.txt)" >> "$GITHUB_OUTPUT"
+          cat changed.txt
+
+      - name: Run ML vulnerability scan
+        if: steps.changed.outputs.count != '0'
+        run: xargs -a changed.txt python devsecops_scan.py --model out/model.joblib --report scan_report
+
+      - name: Upload scan report
+        if: always() && steps.changed.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan-report
+          path: |
+            scan_report.json
+            scan_report.md
