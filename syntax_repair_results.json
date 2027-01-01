@@ -1,0 +1,37 @@
+{
+ "broken_files": 575,
+ "per_type": {
+  ";": {
+   "total": 151,
+   "restored exactly": 138,
+   "not fixed (left for the user)": 13
+  },
+  "kw": {
+   "total": 121,
+   "restored exactly": 108,
+   "not fixed (left for the user)": 13,
+   "still valid (not a syntax error)": 11
+  },
+  ")": {
+   "total": 154,
+   "not fixed (left for the user)": 29,
+   "restored exactly": 112,
+   "valid syntax, different from original": 13
+  },
+  "}": {
+   "total": 149,
+   "restored (only spacing differs)": 72,
+   "restored exactly": 27,
+   "valid syntax, different from original": 10,
+   "not fixed (left for the user)": 40
+  }
+ },
+ "all": {
+  "total": 575,
+  "restored exactly": 385,
+  "not fixed (left for the user)": 95,
+  "still valid (not a syntax error)": 11,
+  "valid syntax, different from original": 23,
+  "restored (only spacing differs)": 72
+ }
+}

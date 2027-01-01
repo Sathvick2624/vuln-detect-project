@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+*.pyc
+*.zip
+out_v1
+realworld
+demo_fixed
+out/features.csv
+out/test_predictions.csv
+lib/*.jar
+scan_report*
+*.sarif

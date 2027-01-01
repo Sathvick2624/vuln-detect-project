@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Vulnerability Scanner - ML + DevSecOps (Project 237)</title>
+<meta name="description" content="Scan Java code for security vulnerabilities: error check, parser-based detection, machine-learning risk score, fix preview and reports.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234f46e5' d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+</head>
+<body data-threshold="{{ threshold }}" data-javac="{{ 1 if about.javac else 0 }}">
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+    <div>
+      <h1>Software Vulnerability Scanner</h1>
+      <p>Java code &middot; error check &middot; ML risk score &middot; fixes &middot; DevSecOps</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="hdr-lbl">Theme</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="scanTitle">
+    <div class="steps" id="steps" aria-label="Scan steps">
+      <div class="step" data-step="1"><div class="num">1</div><div><b>Error check</b><span>syntax + Java compiler</span></div></div>
+      <div class="step" data-step="2"><div class="num">2</div><div><b>Security scan</b><span>data flow, 20 vulnerability types</span></div></div>
+      <div class="step" data-step="3"><div class="num">3</div><div><b>ML risk score</b><span>{{ about.model or "trained model" }}</span></div></div>
+      <div class="step" data-step="4"><div class="num">4</div><div><b>Report &amp; fixes</b><span>dashboard, fix preview, PDF</span></div></div>
+    </div>
+    <h2 id="scanTitle">What do you want to scan?</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="paste" id="tab-paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>Paste code</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="upload" id="tab-upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Upload files / zip</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="github" id="tab-github"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub repository</button>
+    </div>
+
+    <div class="tabpanel" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste">
+      <label for="code" class="small muted">Java code</label>
+      <textarea class="code" id="code" spellcheck="false" placeholder="public class Hello { ... }   Paste one Java file here, or try a sample below."></textarea>
+      <div class="chips" id="samples"><span class="small muted">Try a sample:</span></div>
+    </div>
+
+    <div class="tabpanel hidden" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+      <label class="drop" id="drop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <div><b>Drop .java files or a .zip of your project here</b></div>
+        <div class="small muted">or click to choose &middot; up to 300 files, 8 MB</div>
+        <input type="file" id="files" multiple accept=".java,.zip">
+      </label>
+      <div class="filelist" id="filelist"></div>
+    </div>
+
+    <div class="tabpanel hidden" id="panel-github" role="tabpanel" aria-labelledby="tab-github">
+      <label for="repo" class="small muted">Public GitHub repository link (or a folder inside it)</label>
+      <input class="text" id="repo" type="url" placeholder="https://github.com/owner/repository" autocomplete="off">
+      <div class="chips"><span class="small muted">Examples:</span>
+        <button class="chip" type="button" data-repo="https://github.com/WebGoat/WebGoat/tree/main/src/main/java/org/owasp/webgoat/lessons/sqlinjection">WebGoat SQL lessons</button>
+        <button class="chip" type="button" data-repo="https://github.com/spring-projects/spring-petclinic">Spring PetClinic</button>
+      </div>
+      <p class="small muted">The repository is downloaded to the server, its .java files are scanned in memory, and nothing is kept after 2 hours.</p>
+    </div>
+
+    <div class="options">
+      <label title="Compile with javac before the security scan"><input type="checkbox" id="compile" checked> Check for errors first (Java compiler)</label>
+      <label>Fail threshold
+        <select id="threshold">
+          {% for t in [0.4, 0.5, 0.6, 0.75] %}<option value="{{ t }}" {{ 'selected' if (t - threshold)|abs < 0.001 }}>{{ t }}</option>{% endfor %}
+          {% if threshold not in [0.4, 0.5, 0.6, 0.75] %}<option value="{{ threshold }}" selected>{{ threshold }} (trained)</option>{% endif %}
+        </select>
+      </label>
+      <button class="btn primary scan-btn" id="scanBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Scan code</span></button>
+    </div>
+    <div class="error-box hidden" id="errorBox" role="alert"></div>
+  </section>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <div class="verdict" id="verdict"></div>
+    <ul class="notes hidden" id="notes"></ul>
+    <div class="stats" id="stats"></div>
+
+    <div class="grid3">
+      <div class="card"><h3>Step 1: errors before scanning</h3><div id="errcheck"></div></div>
+      <div class="card"><h3>Findings by severity</h3><div class="donut" id="donut"></div></div>
+      <div class="card"><h3>Vulnerability types</h3><div class="bars" id="types"></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h3>Risk score per file (ML model)</h3><div class="bars" id="riskbars"></div></div>
+      <div class="card"><h3>Download the report</h3>
+        <p class="small muted">PDF to read or print, JSON for programs, SARIF for GitHub code scanning, Markdown for a pull request.</p>
+        <div class="downloads" id="downloads"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Files</h2>
+      <div class="toolbar">
+        <div class="chips" id="filters">
+          <button class="chip on" data-f="all" type="button">All</button>
+          <button class="chip" data-f="fail" type="button">Failed</button>
+          <button class="chip" data-f="errors" type="button">Errors</button>
+          <button class="chip" data-f="clean" type="button">Clean</button>
+        </div>
+        <input class="text" id="search" placeholder="Search file name" aria-label="Search file name">
+      </div>
+      <div class="tablewrap"><table class="files"><thead><tr><th>Result</th><th>File</th><th>Risk</th><th>Findings</th><th>Auto-fix</th></tr></thead><tbody id="filerows"></tbody></table></div>
+    </div>
+
+    <div class="card" id="fileCard">
+      <h2 id="fileTitle">Code view</h2>
+      <div class="fixbar hidden" id="fixbar">
+        <button class="btn ghost" id="checkFixed" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Apply all automatic fixes &amp; check</button>
+        <a class="btn ghost" id="downloadFixed" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Download fixed file</a>
+        <span class="small muted" id="fixsummary"></span>
+      </div>
+      <div class="fixresult hidden" id="fixresult"></div>
+      <div class="fileview">
+        <div class="codebox" id="codebox"><div class="empty">Choose a file above to see its code.</div></div>
+        <div class="findings" id="findings"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About the model</h2>
+    <div class="about-grid">
+      <div><span class="small muted">Model</span><b>{{ about.model or "-" }}</b></div>
+      <div><span class="small muted">Accuracy (held-out)</span><b>{{ about.accuracy or "-" }}%</b></div>
+      <div><span class="small muted">Precision</span><b>{{ about.precision or "-" }}%</b></div>
+      <div><span class="small muted">Recall</span><b>{{ about.recall or "-" }}%</b></div>
+      <div><span class="small muted">F1</span><b>{{ about.f1 or "-" }}%</b></div>
+    </div>
+    <p class="small muted">Trained on the OWASP Benchmark v1.2 ({{ about.train_files }} files; tested on {{ about.test_files }} files it never saw).
+      The score helps to prioritise; the PASS / FAIL decision uses concrete evidence from the parser-based detector.
+      Compiler check: {{ "available on this server" if about.javac else "not installed here (syntax is still checked)" }}.
+      JSON API: <code>POST /api/scan</code>, <code>POST /api/github</code>.</p>
+  </section>
+</main>
+<footer>Project 237 &middot; Ch. Sathvick (23ME1A0512) &middot; Mentor: Mrs. P. Anusha &middot; Ramachandra College of Engineering (A), Eluru</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

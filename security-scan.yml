@@ -1,0 +1,82 @@
+# Security-as-code: every push / pull request that changes Java code is scanned.
+#  1. The job fails (red X) when a changed file has a HIGH or MEDIUM finding.
+#  2. Findings are uploaded as SARIF, so they appear in Security > Code scanning and on the changed lines of pull requests.
+#  3. On pull requests the scan report is posted as a comment (updated on each new push).
+name: ML security scan
+
+on:
+  push:
+    paths: ["**.java"]
+  pull_request:
+    paths: ["**.java"]
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write   # upload findings to code scanning (Security tab)
+  pull-requests: write     # comment on pull requests
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements-ci.txt
+
+      - name: Find changed Java files
+        id: changed
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="$(git rev-list --max-parents=0 HEAD)"; fi
+          git diff --name-only --diff-filter=AM "$BASE" HEAD -- '*.java' > changed.txt || true
+          echo "count=$(wc -l < changed.txt)" >> "$GITHUB_OUTPUT"
+          cat changed.txt
+
+      - name: Run ML vulnerability scan
+        if: steps.changed.outputs.count != '0'
+        run: |
+          set +e
+          xargs -a changed.txt python devsecops_scan.py --model out/model.joblib --report scan_report --sarif scan_report.sarif
+          code=$?
+          cat scan_report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ $code -ne 0 ]; then echo "Vulnerabilities found: see the findings above, the Security tab, or the scan report."; exit 1; fi
+
+      - name: Show findings in the Security tab
+        if: always() && steps.changed.outputs.count != '0' && hashFiles('scan_report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: scan_report.sarif
+          category: ml-vulnerability-scanner
+
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request' && steps.changed.outputs.count != '0' && hashFiles('scan_report.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- ml-security-scan -->';
+            const body = marker + '\n' + fs.readFileSync('scan_report.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const old = comments.find((c) => c.body && c.body.includes(marker));
+            if (old) await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      - name: Upload scan report
+        if: always() && steps.changed.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan-report
+          path: |
+            scan_report.json
+            scan_report.md
+            scan_report.sarif

@@ -106,6 +106,25 @@ def _is_dependency(msg, det, missing_pk, names, wild):
     return False
 
 
+def _student_class_error(cls, code, sources):
+    """A class that is not found and that no import explains: a missing JDK import (Scanner, ArrayList ...) or a
+    misspelling (Strng, Scaner, retrun ...). Those are real mistakes, not a missing library."""
+    import errorfix
+    if re.search(r"^\s*import\s+[\w.]*\b%s\s*;" % re.escape(cls), code, re.M):
+        return False                                           # imported by name: the library is missing
+    wild = re.findall(r"^\s*import\s+([\w.]+)\.\*\s*;", code, re.M)
+    if any(not p.startswith(("java.", "javax.crypto", "javax.net")) for p in wild):
+        return False                                           # could come from a wildcard import of a library
+    if cls in errorfix.JDK:
+        return not any(p == errorfix.JDK[cls] for p in wild)
+    # classes of the same package need no import and may simply not be uploaded: only files without a package
+    # (single-file programs) are compared with their own classes
+    own = [] if re.search(r"^\s*package\s+[\w.]+\s*;", code, re.M) else \
+        [c for _n, s in sources for c in re.findall(r"\b(?:class|interface|enum|record)\s+(\w+)", s)]
+    best = errorfix.closest(cls, list(errorfix.JDK) + errorfix.JAVA_LANG + own + [k for k in errorfix.KEYWORDS if k[0].islower() and len(k) >= 3])
+    return bool(best) and errorfix.dist(cls, best) <= 2 and cls.lower() not in best.lower() and best.lower() not in cls.lower()
+
+
 def check(sources, syntax_bad=()):
     """sources: [(name, code)]. Returns {"available": bool, "note": str, "errors": {name: [...]}, "libraries": {name: [...]}}.
     Files listed in syntax_bad already have syntax errors (reported by syntax.py) and get no compiler messages."""
@@ -160,6 +179,13 @@ def check(sources, syntax_bad=()):
                 defined = any(re.search(r"\b(?:class|interface|enum|record)\s+%s\b" % re.escape(cls), c) for _n, c in sources) if cls else True
                 if not defined:
                     continue                                   # static import from a class that was not uploaded (a library or other module)
+            cls = next((re.match(r"symbol:\s+class (\w+)", d).group(1) for d in det if re.match(r"symbol:\s+class (\w+)", d)), None)
+            if cls and _student_class_error(cls, code, sources):
+                lst = res["errors"].setdefault(name, [])
+                item = {"line": line, "message": f"cannot find symbol (symbol: class {cls})"}
+                if len(lst) < MAX_PER_FILE and item not in lst:
+                    lst.append(item)
+                continue
             if _is_dependency(msg, det, missing_pk, names, wild):
                 m = re.match(r"package ([\w.]+) does not exist", msg)
                 if m:
@@ -168,7 +194,7 @@ def check(sources, syntax_bad=()):
                         lst.append({"line": line, "package": m.group(1)})
                 continue
             lst = res["errors"].setdefault(name, [])
-            if len(lst) < MAX_PER_FILE:
+            if len(lst) < MAX_PER_FILE and not any(x["line"] == line and x["message"].startswith(msg) for x in lst):
                 extra = "; ".join(d.replace("why: ", "") for d in det if d.startswith(("symbol:", "required:", "found:", "why:")))
                 lst.append({"line": line, "message": re.sub(r"\s+", " ", msg + (f" ({extra})" if extra else ""))})
         if jars:

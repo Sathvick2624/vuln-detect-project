@@ -1,0 +1,11 @@
+test_name,category,label_vulnerable,risk
+BenchmarkTest00057,crypto,1,0.9142
+BenchmarkTest00810,xss,1,0.8618
+BenchmarkTest01532,cmdi,0,0.2073
+BenchmarkTest01642,pathtraver,1,0.8004
+BenchmarkTest01889,sqli,1,0.6983
+BenchmarkTest02010,weakrand,0,0.0402
+BenchmarkTest02033,pathtraver,0,0.5196
+BenchmarkTest02252,cmdi,0,0.1747
+BenchmarkTest02481,xss,0,0.6246
+BenchmarkTest02667,pathtraver,0,0.0254

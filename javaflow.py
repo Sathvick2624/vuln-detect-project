@@ -32,6 +32,7 @@ WEB_METHOD_ANN = {"RequestMapping", "GetMapping", "PostMapping", "PutMapping", "
 SOURCE_CALLS = {"getParameter", "getParameterValues", "getParameterMap", "getParameterNames", "getHeader", "getHeaders",
                 "getHeaderNames", "getQueryString", "getCookies", "getPathInfo", "getRequestURI", "getRequestURL",
                 "getInputStream", "getReader", "getOriginalFilename", "getPart", "getParts", "getTheParameter"}
+CONSOLE_SOURCE = re.compile(r"\b(nextLine|readLine|readPassword|showInputDialog)\s*\(|\bnext\s*\(\s*\)")   # keyboard / dialog input
 TAINTED_TYPES = {"MultipartFile", "Part", "Cookie", "HttpEntity"}          # parameters of these types carry user data
 UNTAINT_CALLS = {"parseInt", "parseLong", "parseDouble", "parseFloat", "parseShort", "parseBoolean", "valueOf_num",
                  "equals", "equalsIgnoreCase", "contains", "containsKey", "startsWith", "endsWith", "isEmpty", "isBlank",
@@ -90,6 +91,11 @@ FILES_METHODS = {"newInputStream", "newOutputStream", "newBufferedReader", "newB
                  "createDirectories", "list", "walk", "newByteChannel"}
 
 
+def _name_words(name):
+    """DB_PASS -> {db, pass}; dbPwd -> {db, pwd}; userPassWord -> {user, pass, word}."""
+    return {w.lower() for w in re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+", name)}
+
+
 class _V:
     """Abstract value of a variable or expression."""
     __slots__ = ("t", "html", "redir", "san", "const", "coll", "orig")
@@ -146,6 +152,7 @@ class FileAnalysis:
                 if k[0] not in COMMON_NAMES and len(k[0]) > 3:
                     shared.files_by_method.setdefault(k, set()).add(self.name)
         txt = self.src.decode("utf-8", "replace")
+        self.src_text = txt
         self.yaml_unsafe = bool(re.search(r"new\s+Yaml\s*\((?![^;]*SafeConstructor)", txt))
         self.default_typing = bool(re.search(r"(activate|enable)DefaultTyping", txt))
         self.xml_factory = bool(re.search(r"DocumentBuilderFactory|SAXParserFactory|XMLInputFactory|SAXReader|SAXBuilder|XMLReader", txt))
@@ -286,6 +293,7 @@ class FileAnalysis:
             for c in n.named_children: v = v.join(self.ev(c, env, m_ctx)) if c.type not in ("dimensions_expr", "dimensions") else v
             return _V(v.t, v.html, v.redir, v.san, orig=v.orig)
         if ty == "object_creation_expression":
+            self._env = env                              # so a finding on "new File(x)" records x (used by the fix preview)
             tname = self.t(n.child_by_field_name("type")).split("<")[0].split(".")[-1]
             args = n.child_by_field_name("arguments")
             if tname in ("ArrayList", "LinkedList", "Vector", "Stack") and not (args and args.named_children):
@@ -355,6 +363,8 @@ class FileAnalysis:
                 return self.ret_taint[k]
             v = anyarg                                     # not analysed yet: assume it passes its arguments through
             return _V(v.t, v.html, v.redir, v.san, orig=v.orig)
+        if self.is_console_input(nm, obj, objtxt, m_ctx):
+            return _V(True, orig={m_ctx["origin"] + ("local",)})     # "local": typed by the person running the program
         if nm in SOURCE_CALLS and self.is_request(nm, obj, objtxt, m_ctx) or (nm == "getValue" and recv.t) or \
            (nm in ("getName",) and re.search(r"(?i)entry", objtxt) and re.search(r"(?i)zip|jar|tar|archive", m_ctx["types"].get(objtxt, "") + " " + objtxt)):
             return _V(True, orig={m_ctx["origin"]})
@@ -405,6 +415,20 @@ class FileAnalysis:
             v = _V(v.t, any(x.html for x in vals), v.redir, v.san, orig=v.orig)
         return _V(v.t, v.html, v.redir, v.san, orig=v.orig)
 
+    def is_console_input(self, nm, obj, objtxt, m_ctx):
+        """Text typed by the person running the program (Scanner, Console, BufferedReader on System.in, input dialog).
+        Numbers (nextInt ...) are not counted: they cannot carry an injection."""
+        t = m_ctx["types"].get(objtxt, "") if obj is not None and obj.type == "identifier" else ""
+        if nm in ("nextLine", "next"):
+            return t == "Scanner" or "new Scanner(" in objtxt.replace(" ", "")
+        if nm in ("readLine", "readPassword"):
+            if re.search(r"System\s*\.\s*console\s*\(\s*\)", objtxt) or t == "Console":
+                return True
+            return t in ("BufferedReader", "LineNumberReader") and bool(re.search(r"System\s*\.\s*in\b", self.src_text))
+        if nm == "showInputDialog":
+            return "JOptionPane" in objtxt or t == "JOptionPane"
+        return False
+
     REQUEST_TYPES = {"HttpServletRequest", "ServletRequest", "HttpServletRequestWrapper", "MultipartHttpServletRequest",
                      "ServerHttpRequest", "WebRequest", "NativeWebRequest", "HttpRequest", "SeparateClassRequest", "Request"}
     def is_request(self, nm, obj, objtxt, m_ctx):
@@ -423,7 +447,13 @@ class FileAnalysis:
     # ---------------------------------------------------------------- sinks
     def sink(self, node, key, v, what):
         if v.t and key not in v.san:
-            self.add(node, key, f"untrusted input reaches {TITLE[key]}" + (f" ({what})" if what else ""), origins=v.orig)
+            local = bool(v.orig) and all(len(o) == 3 for o in v.orig)
+            if local and key == "path":
+                # a file name typed by the person running the program: that person can usually open the file anyway,
+                # so this is only a risk when the program has more rights than its user -> LOW (warning, does not fail)
+                self.add(node, key, f"input typed by the person running the program reaches {TITLE[key]}", "LOW", origins=v.orig)
+            else:
+                self.add(node, key, f"untrusted input reaches {TITLE[key]}" + (f" ({what})" if what else ""), origins=v.orig)
             # remember which variables in the risky call carry the user data (used by the fix preview, autofix.py)
             env = getattr(self, "_env", None) or {}
             names = [x for x in dict.fromkeys(re.findall(r"\b[A-Za-z_]\w*\b", self.t(node))) if x in env and env[x].t and key not in env[x].san]
@@ -495,7 +525,7 @@ class FileAnalysis:
             self.add(n, "deser", "SnakeYAML load() without SafeConstructor", "HIGH" if anyv.t else "MEDIUM")
         if (nm == "unmarshal" or nm == "parse" and re.search(r"(?i)builder|parser|reader|sax|db\b", objtxt) and self.xml_factory) and anyv.t \
                 and not m_ctx["xml_prot"]:
-            unprot = frozenset(o for o in anyv.orig if o not in self.xml_prot_methods)
+            unprot = frozenset(o for o in anyv.orig if o[:2] not in self.xml_prot_methods)
             if unprot: self.sink(n, "xxe_t", _V(True, orig=unprot), "")
         if nm in ("readValue", "readTree", "convertValue") and anyv.t and self.default_typing:
             self.sink(n, "deser", anyv, "")
@@ -760,7 +790,7 @@ class FileAnalysis:
         rtype_node = m.child_by_field_name("type")
         rtxt = self.t(rtype_node).replace(" ", "") if rtype_node is not None else ""
         m_ctx = {"web": web, "name": name, "ret": CLEAN, "types": {}, "resp_writers": set(), "origin": (self.name, self.line(m)),
-                 "raw_text": rtxt in ("String", "ResponseEntity<String>", "ResponseEntity<?>", "Object", "CharSequence", "Response") or "text/html" in self.t(m)[:400], "has_source": bool(re.search(r"\b(%s)\(" % "|".join(SOURCE_CALLS), src_text)) or web,
+                 "raw_text": rtxt in ("String", "ResponseEntity<String>", "ResponseEntity<?>", "Object", "CharSequence", "Response") or "text/html" in self.t(m)[:400], "has_source": bool(re.search(r"\b(%s)\(" % "|".join(SOURCE_CALLS), src_text)) or bool(CONSOLE_SOURCE.search(src_text)) or web,
                  "secret_ctx": bool(SECRET_WORDS.search(name + " " + src_text)),
                  "ois_filtered": bool(re.search(r"resolveClass|setObjectInputFilter|ValidatingObjectInputStream|accept\(", src_text)),
                  "http": bool(re.search(r"HttpClient|HttpRequest|RestTemplate|WebClient|openConnection|openStream", src_text)),
@@ -782,9 +812,12 @@ class FileAnalysis:
                 tainted = own or passed is not None
                 if web and not (self.annotations(p)) and ptxt in ("String", "String[]") :
                     own = tainted = True  # plain String parameters of a request handler are bound from the request
+                local_arg = name == "main" and ptxt.replace(" ", "") in ("String[]", "String...") and "static" in self.t(m)[:self.t(m).find("main")]
+                if local_arg:
+                    own = tainted = True  # command-line arguments
                 if ptxt.split("<")[0] in NUMERIC_TYPES: tainted = False
                 if pn is not None:
-                    orig = ({m_ctx["origin"]} if own else set()) | set(passed or ())
+                    orig = ({m_ctx["origin"] + (("local",) if local_arg else ())} if own else set()) | set(passed or ())
                     env[self.t(pn)] = _V(t=tainted, orig=orig); m_ctx["types"][self.t(pn)] = ptxt.split("<")[0].split(".")[-1]
                 idx += 1
         if body is not None:
@@ -824,8 +857,13 @@ class FileAnalysis:
             ln = text.count("\n", 0, m.start()) + 1
             self.findings[(ln, "tls")] = {"line": ln, "finding": "HostnameVerifier accepts every host", "fix": FIX["tls"], "severity": "HIGH", "cwe": CWE["tls"], "type": "tls"}
         # hard-coded credentials: a secret-named variable or field set to a non-trivial string literal
-        for m in re.finditer(r'\b(?:String|char\[\])\s+(\w*(?:[Pp]assword|PASSWORD|[Pp]asswd|[Ss]ecret|SECRET|[Aa]pi[Kk]ey|API_KEY|[Pp]rivate[Kk]ey|[Aa]ccess[Tt]oken|ACCESS_TOKEN)\w*)\s*=\s*"([^"]{6,})"\s*;', text):
+        for m in re.finditer(r'\b(?:String|char\[\])\s+(\w+)\s*=\s*"([^"]{6,})"\s*;', text):
             nm, val = m.group(1), m.group(2)
+            if not (re.search(r"[Pp]assword|PASSWORD|[Pp]asswd|[Ss]ecret|SECRET|[Aa]pi[Kk]ey|API_KEY|[Pp]rivate[Kk]ey|[Aa]ccess[Tt]oken|ACCESS_TOKEN", nm)
+                    or _name_words(nm) & {"pass", "pwd", "passwd", "passphrase", "pw"}):
+                continue
+            if " " in val and re.fullmatch(r"[A-Za-z ,.:;!?'()-]+", val):
+                continue                     # a sentence ("Invalid password"), i.e. a message, not a secret
             if re.fullmatch(r"[a-z_.\-]+|[A-Z_.\-]+|\$\{.*\}|.*(%s|\{\d\}).*" % "%s", val) or val.lower().replace("_", "").replace("-", "") in nm.lower().replace("_", ""):
                 continue                     # looks like a property / parameter name or a message, not a secret
             ln = text.count("\n", 0, m.start()) + 1

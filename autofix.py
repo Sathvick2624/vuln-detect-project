@@ -14,7 +14,8 @@ Two small helper methods may be added to the class: escapeHtml() and safeFileNam
 library, so the fixed file still compiles; the detector knows them as sanitizers. In a real project the library versions
 (OWASP Java Encoder's Encode.forHtml, Apache Commons IO's FilenameUtils.getName) do the same job.
 """
-import re
+import functools, re
+import errorfix
 
 HELPERS = {
     "escapeHtml": """
@@ -244,7 +245,16 @@ def suggest(src, f, all_findings=()):
     """The fix for one finding: {line, type, title, before:[(no, text)], after:[text], edit, helpers, auto, note}."""
     lines = src.split("\n")
     no, kind = f.get("line", 0), f.get("type") or ""
-    if not (1 <= no <= len(lines)) or f.get("kind") in ("syntax", "compile", "library"):
+    if f.get("kind") == "syntax":
+        r = errorfix.suggest_syntax(src, f, _repaired(src))
+        return r and {**r, "type": "syntax", "edit": None, "helpers": []}
+    if f.get("kind") == "compile":
+        r = errorfix.suggest_compile(src, f)
+        if not r:
+            return None
+        edit = [{"start": r["line"], "end": r["line"], "new": r["after"]}] if r["auto"] and r["after"] else None
+        return {**r, "after": r.get("preview") or r["after"], "type": "compile", "helpers": [], "edit": edit}
+    if not (1 <= no <= len(lines)) or f.get("kind") == "library":
         return None
     vars_ = list(f.get("vars") or [])
     end = _statement(lines, no)
@@ -343,11 +353,27 @@ def suggest(src, f, all_findings=()):
             op = seg.find("(", m.end() - 1); cl = _close(seg, op)
             parts = _concat(seg[op + 1:cl])
             if parts and len(parts) >= 2:
-                words, args = [], []
+                words, args, glue = [], [], False
                 for k, v in parts:
-                    if k == "lit": args += [f'"{w}"' for w in v.split()]
-                    else: args.append(v); words.append(v)
+                    if k == "lit":
+                        toks = v.split()
+                        if glue and toks and not v[:1].isspace():       # text right after a variable belongs to it
+                            args[-1] += f' + "{toks.pop(0)}"'
+                        args += [f'"{w}"' for w in toks]
+                        glue = bool(toks) and not v[-1:].isspace()      # "/var/log/" + name -> one argument
+                    else:
+                        args[-1:] = [f"{args[-1]} + {v}"] if glue and args else (args[-1:] + [v])
+                        words.append(v); glue = False
                 ind = _indent(lines[no - 1])
+                prog = parts[0][1].split()[0] if parts[0][0] == "lit" and parts[0][1].split() else ""
+                if prog in ("cat", "type", "more", "less", "head", "tail") and len(args) == 2 and len(words) == 1:
+                    folder = re.match(r'"([^"]*)"\s*\+', args[1])
+                    base = f'java.nio.file.Paths.get("{folder.group(1)}")' if folder else 'java.nio.file.Paths.get(".")'
+                    new = (f"{ind}java.nio.file.Path logFile = {base}.resolve(safeFileName({words[0]})).normalize();\n"
+                           f"{ind}java.util.List<String> fileLines = java.nio.file.Files.readAllLines(logFile);")
+                    return done(new, helpers=["safeFileName"], auto=False,
+                                note=f"No need to run '{prog}': read the file in Java. safeFileName keeps only the file name, so '../' and extra "
+                                     "arguments cannot reach other files. Then print fileLines.")
                 check = [f'{ind}if (!{w}.matches("[A-Za-z0-9._-]+")) {{\n{ind}    throw new IllegalArgumentException("invalid input");\n{ind}}}' for w in words if re.fullmatch(r"\w+", w)]
                 new = "\n".join(check + [seg[:m.start()] + "new ProcessBuilder(" + ", ".join(args) + ").start()" + seg[cl + 1:]])
                 return done(new, auto=False, note="Each argument is passed separately (no shell), and the user's value is checked against an allow-list "
@@ -477,16 +503,39 @@ def _sql_fix(src, lines, f, res, no, end, seg, done):
     return out
 
 
+@functools.lru_cache(maxsize=32)
+def _repaired(src):
+    return errorfix.repair_syntax(src)
+
+
+def _add_imports(text, imports):
+    have = set(re.findall(r"^\s*(import\s+[\w.]+\s*;)", text, re.M))
+    new = [i for i in dict.fromkeys(imports) if i not in have]
+    if not new:
+        return text
+    lines = text.split("\n")
+    at = 0
+    for k, l in enumerate(lines):
+        if re.match(r"\s*(package|import)\b", l):
+            at = k + 1
+    lines[at:at] = new
+    return "\n".join(lines)
+
+
 def apply_all(src, findings):
-    """Apply every automatic fix. Returns (fixed_source, applied_findings, manual_findings)."""
+    """Apply every automatic fix (security, compile and syntax). Returns (fixed_source, applied_findings, manual_findings)."""
     lines = src.split("\n")
-    edits, applied, manual, helpers = [], [], [], set()
+    edits, applied, manual, helpers, imports = [], [], [], set(), []
+    syntax_findings = [f for f in findings if f.get("kind") == "syntax"]
     for f in findings:
+        if f.get("kind") in ("syntax", "library"):
+            continue
         s = suggest(src, f, findings)
         if not s:
             continue
         if s["auto"] and s["edit"] is not None:
             edits.extend(s["edit"]); applied.append(f); helpers.update(s["helpers"])
+            if s.get("import"): imports.append(s["import"])
         else:
             manual.append(f)
     taken, ok_edits = set(), []
@@ -502,4 +551,12 @@ def apply_all(src, findings):
     if need:
         k = fixed.rstrip().rfind("}")
         fixed = fixed[:k].rstrip("\n") + "\n" + "".join(HELPERS[h] for h in need) + fixed[k:]
+    if syntax_findings:                                # syntax repair works on the whole text, so it goes last
+        rep, notes, ok = errorfix.repair_syntax(fixed)
+        if notes:
+            fixed = rep
+            (applied if ok else manual).extend(syntax_findings)
+        else:
+            manual.extend(syntax_findings)
+    fixed = _add_imports(fixed, imports)
     return fixed, applied, manual

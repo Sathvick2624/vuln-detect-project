@@ -1,0 +1,45 @@
+import org.springframework.web.bind.annotation.*;
+import java.sql.*;
+@RestController
+public class Cases {
+    @GetMapping("/sql") public String sql(@RequestParam String id, Connection c) throws Exception {
+        String q = "SELECT * FROM users WHERE id = '" + id + "'";
+        Statement st = c.createStatement();
+        st.executeQuery(q);                                       // line 8: SQL
+        PreparedStatement ps = c.prepareStatement("SELECT * FROM users WHERE id = ?");
+        ps.setString(1, id);
+        ps.executeQuery();                                        // safe
+        return "ok";
+    }
+    @GetMapping("/xss") public String xss(@RequestParam String name) {
+        return "<h1>Hello " + name + "</h1>";                     // line 15: XSS
+    }
+    @GetMapping("/xss2") public String xss2(@RequestParam String name) {
+        return "<h1>Hello " + org.springframework.web.util.HtmlUtils.htmlEscape(name) + "</h1>";   // safe
+    }
+    @GetMapping("/json") public String json(@RequestParam String name) { return name.toUpperCase(); }   // safe (no HTML)
+    @GetMapping("/num") public String num(@RequestParam String id, Connection c) throws Exception {
+        int n = Integer.parseInt(id);
+        c.createStatement().executeQuery("SELECT * FROM t WHERE id=" + n);   // safe: number
+        return "ok";
+    }
+    @GetMapping("/cmd") public void cmd(@RequestParam String host) throws Exception {
+        String cmd = helper(host);
+        Runtime.getRuntime().exec("ping " + cmd);                 // line 28: command (via helper)
+    }
+    private String helper(String h) { return h.trim(); }
+    @GetMapping("/file") public byte[] file(@RequestParam String f) throws Exception {
+        return java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("/data/" + f));   // line 32: path
+    }
+    @GetMapping("/redir") public String redir(@RequestParam String url) { return "redirect:" + url; }   // line 34
+    @GetMapping("/ssrf") public String ssrf(@RequestParam String url) throws Exception {
+        return new java.util.Scanner(new java.net.URL(url).openStream()).next();   // line 36: SSRF
+    }
+    public void xml(java.io.InputStream in) throws Exception {
+        javax.xml.parsers.DocumentBuilderFactory f = javax.xml.parsers.DocumentBuilderFactory.newInstance();   // line 39: XXE
+        f.newDocumentBuilder().parse(in);
+    }
+    private static final String DB_PASSWORD = "Sup3rS3cret!";     // line 42: secret
+    private static final String PASSWORD_PARAM = "password";      // not a secret
+    public String token() { String resetToken = "" + new java.util.Random().nextInt(); return resetToken; }   // line 44: random
+}

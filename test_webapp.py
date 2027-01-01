@@ -87,6 +87,42 @@ check("fixed file downloads as LoginServlet_fixed.java", r.status_code == 200 an
 j2 = c.post("/api/scan", data={"code": open(os.path.join(HERE, "samples", "FileTools.java")).read()}).get_json()
 check("manual fixes are marked manual (OS command, raw bytes)", j2["fixable"][j2["results"][0]["file"]]["manual"] == 2)
 
+# 5b. corrections for syntax and compile errors
+j = c.post("/api/scan", data={"code": open(os.path.join(HERE, "samples", "SyntaxError.java")).read()}).get_json(); n = j["results"][0]["file"]
+d = c.get(f"/api/scan/{j['scan_id']}/file?name={n}").get_json()
+fx = {x["finding"]["line"]: x["fix"] for x in d["fixes"]}
+check("syntax: missing ';' and ')' corrected automatically", fx[3]["auto"] and fx[3]["after"][0].rstrip().endswith("0;") and fx[7]["auto"] and fx[7]["after"][0].rstrip().endswith("total);"))
+fd = c.get(f"/api/scan/{j['scan_id']}/fixed?compile=1&name={n}").get_json()
+check("syntax: fixed file parses and compiles", fd["applied"] == 2 and not fd["syntax_errors"] and fd["compile"]["used"] and not fd["compile"]["errors"])
+j = c.post("/api/scan", data={"code": open(os.path.join(HERE, "samples", "CompileError.java")).read()}).get_json(); n = j["results"][0]["file"]
+d = c.get(f"/api/scan/{j['scan_id']}/file?name={n}").get_json()
+fx = {x["finding"]["line"]: x["fix"] for x in d["fixes"]}
+check("compile: 'summ' -> 'sum' and 'printn' -> 'println' automatic", fx[10]["auto"] and "return sum;" in fx[10]["after"][0] and fx[21]["auto"] and ".println(" in fx[21]["after"][0])
+check("compile: wrong types get a manual suggestion", not fx[14]["auto"] and "String.valueOf(score / 10)" in fx[14]["after"][0] and not fx[20]["auto"] and "ninety" in fx[20]["note"])
+fd = c.get(f"/api/scan/{j['scan_id']}/fixed?compile=1&name={n}").get_json()
+check("compile: fixed file keeps only the 2 manual errors, each with advice", sorted(e["line"] for e in fd["compile"]["errors"]) == [14, 20] and all(e["fix"] for e in fd["compile"]["errors"]))
+student = """public class Student {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Strng name = sc.nextLine();
+        int count = "5";
+        System.out.prinln(name + count);
+    }
+}"""
+j = c.post("/api/scan", data={"code": student}).get_json(); n = j["results"][0]["file"]
+check("missing import and misspelled class are errors, not 'library' notes", j["compile_errors"] == 3 and j["status"] == "FAIL")
+fd = c.get(f"/api/scan/{j['scan_id']}/fixed?compile=1&name={n}").get_json()
+check("import added, Strng/\"5\"/prinln corrected (2 compile rounds), file compiles", fd["fixed"].startswith("import java.util.Scanner;") and "String name" in fd["fixed"] and "int count = 5;" in fd["fixed"] and ".println(" in fd["fixed"] and not fd["compile"]["errors"])
+
+# 5c. console programs: keyboard input (Scanner) and command-line arguments count as untrusted
+j = c.post("/api/scan", data={"code": open(os.path.join(HERE, "samples", "VulnerableApp.java")).read()}).get_json()
+types = {(f["type"], f["severity"]) for f in j["results"][0]["findings"]}
+check("console app: secret, SQL injection, command injection, deserialization found", {("secret", "MEDIUM"), ("sql", "HIGH"), ("cmd", "HIGH"), ("deser", "HIGH")} <= types)
+check("console app: file name typed by the user is a LOW warning, not a failure", ("path", "LOW") in types)
+cli_code = "public class Tool { public static void main(String[] args) throws Exception { Runtime.getRuntime().exec(\"ping \" + args[0]); } }"
+j = c.post("/api/scan", data={"code": cli_code}).get_json()
+check("command-line argument reaching a command is found", any(f["type"] == "cmd" for f in j["results"][0]["findings"]))
+
 # 6. reports
 pdf = c.get(f"/report/{sid}.pdf"); check("PDF report", pdf.status_code == 200 and pdf.data[:5] == b"%PDF-" and len(pdf.data) > 3000)
 rj = json.loads(c.get(f"/report/{sid}.json").data); check("JSON report", rj["status"] == "FAIL" and rj["stats"]["findings"] == 4)

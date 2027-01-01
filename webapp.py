@@ -25,7 +25,7 @@ API (for other programs):
 import argparse, collections, io, json, os, threading, time, uuid, zipfile
 from flask import Flask, Response, abort, jsonify, render_template, request
 import scanner_core as core
-import autofix, compilecheck, github_fetch, reports, syntax
+import autofix, compilecheck, errorfix, github_fetch, reports, syntax
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(HERE, "out", "model.joblib")
@@ -203,7 +203,7 @@ def index():
 def samples():
     out = []
     for name, title in (("LoginServlet.java", "Vulnerable login"), ("FileTools.java", "File download + ping"),
-                        ("LoginCheckSafe.java", "Safe login"), ("SyntaxError.java", "Syntax errors"), ("CompileError.java", "Compile errors")):
+                        ("LoginCheckSafe.java", "Safe login"), ("VulnerableApp.java", "Console app"), ("SyntaxError.java", "Syntax errors"), ("CompileError.java", "Compile errors")):
         p = os.path.join(SAMPLES, name)
         if os.path.isfile(p):
             out.append({"name": name, "title": title, "code": open(p, encoding="utf-8").read()})
@@ -271,7 +271,19 @@ def api_fixed(sid):
         abort(404, "File not in this scan.")
     src = s["sources"][name]
     res = next(r for r in s["summary"]["results"] if r["file"] == name)
-    fixed, applied, manual = autofix.apply_all(src, [f for f in res["findings"] if f.get("kind") not in ("syntax", "compile", "library")])
+    fixed, applied, manual = autofix.apply_all(src, [f for f in res["findings"] if f.get("kind") != "library"])
+    rounds = 0
+    if compilecheck.javac_path() and not syntax.check(fixed):
+        # fixing one compile error (a misspelled class, say) lets javac find the next one: repeat a few times
+        for rounds in range(1, 4):
+            comp = compilecheck.check([(name, fixed)])
+            errs = [f for f in compilecheck.as_findings(comp, name) if f["kind"] == "compile"]
+            if not errs:
+                break
+            fixed2, more, _m = autofix.apply_all(fixed, errs)
+            if not more or fixed2 == fixed:
+                break
+            fixed, applied = fixed2, applied + more
     if request.args.get("download"):
         base = os.path.basename(name)
         return Response(fixed, mimetype="text/x-java", headers={"Content-Disposition": f'attachment; filename="{base[:-5] if base.endswith(".java") else base}_fixed.java"'})
@@ -279,9 +291,11 @@ def api_fixed(sid):
     after = [f for f in FD.line_findings(fixed) if f.get("severity") in ("HIGH", "MEDIUM")]
     syn = syntax.check(fixed)
     comp = compilecheck.check([(name, fixed)]) if truthy(request.args.get("compile")) and not syn else None
+    comp_errs = [] if comp is None else [dict(e, fix=(errorfix.suggest_compile(fixed, {"line": e["line"], "finding": "compile error: " + e["message"]}) or {}).get("note", ""))
+                                          for e in comp["errors"].get(name, [])]
     return jsonify({"name": name, "fixed": fixed, "applied": len(applied), "manual": len(manual),
                     "remaining": after, "syntax_errors": syn,
-                    "compile": None if comp is None else {"used": comp["available"], "errors": comp["errors"].get(name, []), "note": comp["note"]}})
+                    "compile": None if comp is None else {"used": comp["available"], "errors": comp_errs, "note": comp["note"]}})
 
 
 @app.get("/report/<sid>.<fmt>")
