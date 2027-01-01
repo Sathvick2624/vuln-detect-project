@@ -1,0 +1,56 @@
+{
+ "stat": {
+  "files": 1319,
+  "findings": 1399,
+  "auto": 761,
+  "cleared": 761
+ },
+ "broken": [],
+ "per_type": {
+  "path": {
+   "found": 138,
+   "cleared": 107,
+   "auto": 107
+  },
+  "cipher": {
+   "found": 157,
+   "cleared": 0
+  },
+  "cmd": {
+   "found": 126,
+   "cleared": 0
+  },
+  "sql": {
+   "found": 272,
+   "cleared": 0
+  },
+  "ldap": {
+   "found": 27,
+   "cleared": 0
+  },
+  "xss": {
+   "found": 261,
+   "auto": 251,
+   "cleared": 251
+  },
+  "random": {
+   "found": 218,
+   "auto": 218,
+   "cleared": 218
+  },
+  "hash": {
+   "found": 113,
+   "auto": 113,
+   "cleared": 113
+  },
+  "cookie": {
+   "found": 72,
+   "auto": 72,
+   "cleared": 72
+  },
+  "xpath": {
+   "found": 15,
+   "cleared": 0
+  }
+ }
+}

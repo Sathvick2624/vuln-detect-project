@@ -41,6 +41,7 @@ UNTAINT_CALLS = {"parseInt", "parseLong", "parseDouble", "parseFloat", "parseSho
 NUMERIC_TYPES = {"int", "long", "short", "byte", "double", "float", "boolean", "char", "Integer", "Long", "Short", "Double",
                  "Float", "Boolean", "UUID", "LocalDate", "LocalDateTime", "Date", "BigDecimal", "BigInteger"}
 SANITIZERS = {  # call name -> vulnerability types it makes safe
+    "escapeHtml": {"xss"}, "safeFileName": {"path"},   # helpers added by the fix preview (autofix.py)
     "encodeForHTML": {"xss"}, "encodeForHTMLAttribute": {"xss"}, "encodeForJavaScript": {"xss"}, "htmlEscape": {"xss"},
     "escapeHtml": {"xss"}, "escapeHtml3": {"xss"}, "escapeHtml4": {"xss"}, "escapeEcmaScript": {"xss"}, "escapeXml": {"xss"},
     "escapeXml10": {"xss"}, "escapeXml11": {"xss"}, "forHtml": {"xss"}, "forHtmlContent": {"xss"}, "forHtmlAttribute": {"xss"},
@@ -335,6 +336,8 @@ class FileAnalysis:
         for v in vals: anyarg = anyarg.join(v)
         objtxt = self.t(obj) if obj is not None else ""
         self.check_call(n, nm, obj, objtxt, arg_nodes, vals, recv, env, m_ctx)
+        if nm in ("escapeHtml", "safeFileName") and obj is None and len(vals) == 1:   # the fix preview's helpers: known sanitizers
+            return _V(vals[0].t, False, False, vals[0].san | SANITIZERS[nm], orig=vals[0].orig)
         # summaries of methods in this file
         kna = (nm, len(arg_nodes))
         k = None
@@ -421,8 +424,14 @@ class FileAnalysis:
     def sink(self, node, key, v, what):
         if v.t and key not in v.san:
             self.add(node, key, f"untrusted input reaches {TITLE[key]}" + (f" ({what})" if what else ""), origins=v.orig)
+            # remember which variables in the risky call carry the user data (used by the fix preview, autofix.py)
+            env = getattr(self, "_env", None) or {}
+            names = [x for x in dict.fromkeys(re.findall(r"\b[A-Za-z_]\w*\b", self.t(node))) if x in env and env[x].t and key not in env[x].san]
+            f = self.findings[(self.line(node), key)]
+            f["vars"] = list(dict.fromkeys(f.get("vars", []) + names))
 
     def check_call(self, n, nm, obj, objtxt, arg_nodes, vals, recv, env, m_ctx):
+        self._env = env
         a0 = vals[0] if vals else CLEAN
         anyv = CLEAN
         for v in vals: anyv = anyv.join(v)
@@ -829,6 +838,7 @@ class FileAnalysis:
             body = m.child_by_field_name("body")
             if body is None: continue
             bt = self.t(body); nm = self.t(m.child_by_field_name("name")) if m.child_by_field_name("name") is not None else ""
+            bt = re.sub(r'"(?:[^"\\\n]|\\.)*"', lambda q: '"' + " " * (len(q.group(0)) - 2) + '"', bt)   # text inside strings is not code
             wm = re.search(r"Math\.random\(|new\s+(?:java\.util\.)?Random\s*\(|ThreadLocalRandom\.current|RandomStringUtils\.random", bt)
             if wm and SECRET_WORDS.search(nm + " " + bt):
                 ln = self.line(body) + bt.count("\n", 0, wm.start())
@@ -836,7 +846,8 @@ class FileAnalysis:
         weak_vars = set(re.findall(r"(?<![\w.])(?:java\.util\.)?Random\s+(\w+)\s*=", text))
         weak = r"Math\.random\(|(?<!Secure)\bRandom\(\)|ThreadLocalRandom|RandomStringUtils\.random"
         if weak_vars: weak += r"|\b(?:%s)\.next" % "|".join(map(re.escape, weak_vars))
-        for m in re.finditer(r"(\w*(?:token|Token|TOKEN|password|Password|secret|Secret|otp|Otp|OTP|nonce|Nonce|salt|Salt|sessionId|SessionId|resetCode|captcha|rememberMe|RememberMe)\w*)\s*=\s*[^;]*(%s)" % weak, text):
+        code_text = re.sub(r'"(?:[^"\\\n]|\\.)*"', lambda q: '"' + " " * (len(q.group(0)) - 2) + '"', text)
+        for m in re.finditer(r"(\w*(?:token|Token|TOKEN|password|Password|secret|Secret|otp|Otp|OTP|nonce|Nonce|salt|Salt|sessionId|SessionId|resetCode|captcha|rememberMe|RememberMe)\w*)\s*=\s*[^;]*(%s)" % weak, code_text):
             ln = text.count("\n", 0, m.start()) + 1
             self.findings[(ln, "random")] = {"line": ln, "finding": f"predictable random number used for {m.group(1)}", "fix": FIX["random"], "severity": "MEDIUM", "cwe": CWE["random"], "type": "random"}
 

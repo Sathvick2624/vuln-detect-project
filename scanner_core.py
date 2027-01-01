@@ -8,6 +8,8 @@ import pandas as pd
 import joblib
 import features as F
 import findings as FD
+import syntax as SX
+import compilecheck as CC
 
 HIGH, MEDIUM = 0.75, 0.40
 import os as _os
@@ -31,7 +33,7 @@ def default_threshold(bundle):
     """Fail threshold chosen during training (best F1 in cross-validation); 0.6 for older models."""
     return float(bundle.get("threshold", 0.6))
 
-def score_sources(sources, bundle, threshold=None, strict=False, mode=None):
+def score_sources(sources, bundle, threshold=None, strict=False, mode=None, compile_check=False):
     """sources: list of (name, java_source_text). Returns the scan summary as a dict.
 
     A file FAILS the scan when its risk is at or above the threshold AND the line-level analysis found concrete
@@ -51,24 +53,32 @@ def score_sources(sources, bundle, threshold=None, strict=False, mode=None):
     df = pd.DataFrame(rows)
     df["risk"] = bundle["pipeline"].predict_proba(df)[:, 1]
     allf = FD.project_findings(sources)
+    # step 1: does it compile? syntax (always) + javac (when asked for and installed)
+    syn = {n: SX.as_findings(s) for n, s in sources}
+    comp = CC.check(sources, syntax_bad={n for n, f in syn.items() if f}) if compile_check else None
     results = []
     for _, r in df.sort_values("risk", ascending=False, kind="stable").iterrows():
-        fnd = allf.get(r["file"], [])
+        fnd = syn[r["file"]] + (CC.as_findings(comp, r["file"]) if comp else []) + allf.get(r["file"], [])   # errors first, then security findings
         over = bool(r["risk"] >= threshold)
-        evidence = any(f.get("severity", "MEDIUM") in ("HIGH", "MEDIUM") for f in fnd)
+        evidence = any(f.get("severity", "MEDIUM") in ("HIGH", "MEDIUM", "ERROR") for f in fnd)   # ERROR = syntax error: code that does not compile fails
         if strict:
             flagged = over
         elif (mode or DECISION) == "evidence":
             flagged = evidence                     # a HIGH/MEDIUM finding fails the file, whatever the score
         else:
-            flagged = over and evidence
+            flagged = (over and evidence) or any(f.get("kind") in ("syntax", "compile") for f in fnd)
         results.append({"file": r["file"], "risk": round(float(r["risk"]), 3), "level": level(r["risk"]),
                         "flagged": flagged, "review": (not flagged) and (over if (strict or (mode or DECISION) != "evidence") else any(f.get("severity") == "LOW" for f in fnd)),
                         "signals": reasons(r),
-                        "lines": int(r["size_lines"]), "findings": fnd})
+                        "lines": int(r["size_lines"]), "findings": fnd,
+                        "syntax_errors": sum(f.get("kind") == "syntax" for f in fnd),
+                        "compile_errors": sum(f.get("kind") == "compile" for f in fnd)})
     flagged = sum(x["flagged"] for x in results)
     return {"status": "FAIL" if flagged else "PASS", "threshold": threshold, "model": bundle["model_name"],
             "strict": strict, "files_scanned": len(results), "flagged": flagged,
             "review": sum(x["review"] for x in results),
+            "syntax_errors": sum(x["syntax_errors"] for x in results),
+            "compile_errors": sum(x["compile_errors"] for x in results),
+            "compile_check": {"used": bool(comp and comp["available"]), "note": comp["note"] if comp else "Syntax checked (compiler check not requested)."},
             "high": sum(x["level"] == "HIGH" for x in results), "medium": sum(x["level"] == "MEDIUM" for x in results),
             "low": sum(x["level"] == "LOW" for x in results), "results": results}

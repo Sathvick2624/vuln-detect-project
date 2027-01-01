@@ -1,0 +1,12 @@
+# Render Blueprint: New + > Blueprint > choose this repository. Render builds the Dockerfile.
+services:
+  - type: web
+    name: vuln-scanner-237
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RATE_SCANS
+        value: "30"

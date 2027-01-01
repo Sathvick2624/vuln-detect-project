@@ -1,0 +1,10 @@
+train 2192  test 548
+Logistic Regression  {'accuracy': 0.8244, 'precision': 0.8217, 'recall': 0.8428, 'f1': 0.8321, 'roc_auc': 0.9386, 'tp': 954, 'fp': 207, 'tn': 853, 'fn': 178, 'f1_fold_std': 0.0184, 'seconds': 1.2}
+Random Forest        {'accuracy': 0.797, 'precision': 0.7894, 'recall': 0.8277, 'f1': 0.8081, 'roc_auc': 0.8948, 'tp': 937, 'fp': 250, 'tn': 810, 'fn': 195, 'f1_fold_std': 0.0067, 'seconds': 15.8}
+Gradient Boosting    {'accuracy': 0.8422, 'precision': 0.8221, 'recall': 0.886, 'f1': 0.8529, 'roc_auc': 0.9424, 'tp': 1003, 'fp': 217, 'tn': 843, 'fn': 129, 'f1_fold_std': 0.0157, 'seconds': 11.9}
+SVM (RBF)            {'accuracy': 0.8289, 'precision': 0.8255, 'recall': 0.8481, 'f1': 0.8366, 'roc_auc': 0.9301, 'tp': 960, 'fp': 203, 'tn': 857, 'fn': 172, 'f1_fold_std': 0.0241, 'seconds': 10.3}
+best by CV F1: Gradient Boosting
+threshold chosen from training CV (best F1): 0.45 {'accuracy': 0.8385, 'precision': 0.7934, 'recall': 0.9293, 'f1': 0.856, 'roc_auc': 0.9424, 'tp': 1052, 'fp': 274, 'tn': 786, 'fn': 80}
+TEST (held-out 20%): {'accuracy': 0.8376, 'precision': 0.8277, 'recall': 0.8657, 'f1': 0.8463, 'roc_auc': 0.9482, 'tp': 245, 'fp': 51, 'tn': 214, 'fn': 38}
+UNSEEN CATEGORY    : {'accuracy': 0.6328, 'precision': 0.7353, 'recall': 0.4516, 'f1': 0.5595, 'roc_auc': 0.6607, 'tp': 639, 'fp': 230, 'tn': 1095, 'fn': 776}
+model features: 476 | saved out_v1/model.joblib

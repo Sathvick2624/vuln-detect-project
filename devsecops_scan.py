@@ -9,6 +9,8 @@ Scores Java files with the trained model and returns an exit code a CI/CD pipeli
 Risk level : HIGH >= 0.75, MEDIUM >= 0.40, LOW below that.
 Threshold  : default = the value chosen during training (best F1 in cross-validation), stored in the model.
 Hints      : for each flagged file the line numbers of the risky code and a suggested fix are printed.
+Syntax     : every file is first checked for syntax errors (missing ; or ), unclosed { or strings ...), reported with
+             line numbers; a file with a syntax error fails (it would not compile).
 Fail rule  : a HIGH or MEDIUM finding from the parser-based analysis (javaflow.py) fails the file.
              The ML risk score is shown for prioritising. Files with only LOW warnings = "review".
              --mode score+evidence also requires risk >= threshold;  --strict fails on the model score alone.
@@ -32,15 +34,30 @@ def java_files(paths):
             out.append(p)
     return sorted(set(out))
 
-SEVERITY = {"HIGH": ("error", "8.0"), "MEDIUM": ("warning", "5.5"), "LOW": ("note", "3.0")}
+SEVERITY = {"HIGH": ("error", "8.0"), "MEDIUM": ("warning", "5.5"), "LOW": ("note", "3.0"), "ERROR": ("error", None)}
 
 def write_sarif(path, results, model_name):
+    json.dump(make_sarif(results, model_name), open(path, "w"), indent=2)
+
+def make_sarif(results, model_name, relative=True):
     """Findings -> SARIF 2.1.0 (one rule per kind of finding, one result per finding line)."""
     rules, out = {}, []
     for x in results:
-        uri = os.path.relpath(x["file"]).replace(os.sep, "/") if not os.path.relpath(x["file"]).startswith("..") else x["file"].replace(os.sep, "/")
+        if relative:
+            uri = os.path.relpath(x["file"]).replace(os.sep, "/") if not os.path.relpath(x["file"]).startswith("..") else x["file"].replace(os.sep, "/")
+        else:
+            uri = x["file"].replace(os.sep, "/")
         for h in x["findings"]:
             sev = h.get("severity", "MEDIUM")
+            if h.get("kind") == "library":           # "library not available": a note about the check, not a problem in the code
+                continue
+            if h.get("kind") in ("syntax", "compile"):   # not a security issue: own rule, no security-severity
+                rid = "SYNTAX-ERROR" if h["kind"] == "syntax" else "COMPILE-ERROR"
+                rules.setdefault(rid, {"id": rid, "name": "Java " + h["kind"] + " error", "shortDescription": {"text": "Java " + h["kind"] + " error"},
+                                       "help": {"text": "Fix: " + h["fix"]}, "properties": {"tags": [h["kind"], "correctness"]}})
+                out.append({"ruleId": rid, "level": "error", "message": {"text": f"{h['finding']}. {h['fix']}"},
+                            "locations": [{"physicalLocation": {"artifactLocation": {"uri": uri}, "region": {"startLine": max(1, int(h["line"] or 1))}}}]})
+                continue
             cwe = (h.get("cwe") or "").strip()
             rid = cwe if cwe else "VULN-" + "".join(c if c.isalnum() else "-" for c in h["finding"].lower())[:40].strip("-")
             r = rules.setdefault(rid, {"id": rid, "name": h["finding"][:80], "shortDescription": {"text": h["finding"]},
@@ -53,10 +70,10 @@ def write_sarif(path, results, model_name):
                         "message": {"text": f"{h['finding']} [{sev}]. Fix: {h['fix']} (file risk score {x['risk']:.2f})"},
                         "locations": [{"physicalLocation": {"artifactLocation": {"uri": uri}, "region": {"startLine": max(1, int(h["line"] or 1))}}}]})
     sarif = {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
-             "runs": [{"tool": {"driver": {"name": "ML Vulnerability Scanner", "version": "4.1", "informationUri": "https://owasp.org/www-project-benchmark/",
+             "runs": [{"tool": {"driver": {"name": "ML Vulnerability Scanner", "version": "5.0", "informationUri": "https://owasp.org/www-project-benchmark/",
                                            "rules": list(rules.values())}},
                        "results": out, "properties": {"model": model_name}}]}
-    json.dump(sarif, open(path, "w"), indent=2)
+    return sarif
 
 def main():
     ap = argparse.ArgumentParser(description="ML-based vulnerability scan for Java source files")
@@ -67,6 +84,7 @@ def main():
     ap.add_argument("--strict", action="store_true", help="fail on the model score alone, even without line evidence")
     ap.add_argument("--sarif", default=None, help="also write the findings as SARIF (for GitHub code scanning)")
     ap.add_argument("--mode", choices=["evidence", "score+evidence"], default=None, help="decision rule (default: evidence)")
+    ap.add_argument("--compile", action="store_true", help="also compile with javac first (finds undefined names, wrong types ...); needs a JDK")
     a = ap.parse_args()
 
     if not os.path.isfile(a.model):
@@ -77,7 +95,7 @@ def main():
     bundle = core.load_model(a.model)
     if a.threshold is None:
         a.threshold = core.default_threshold(bundle)
-    summary = core.score_sources([(f, F.read_java(f)) for f in files], bundle, a.threshold, a.strict, a.mode)
+    summary = core.score_sources([(f, F.read_java(f)) for f in files], bundle, a.threshold, a.strict, a.mode, compile_check=a.compile)
     results = summary["results"]
 
     print(f"Model: {summary['model']}  |  files scanned: {len(results)}  |  fail threshold: {a.threshold}")
@@ -85,16 +103,20 @@ def main():
     for x in results:
         print(f"{x['risk']:6.3f}  {x['level']:<6}  {x['file']}" + ("   <-- flagged" if x["flagged"] else "   (review)" if x["review"] else ""))
         if x["flagged"]:
-            for h in [h for h in x["findings"] if h.get("severity", "MEDIUM") != "LOW"][:3]:
+            for h in [h for h in x["findings"] if h.get("severity", "MEDIUM") not in ("LOW", "INFO")][:3]:
                 print(f"{'':16}line {h['line']} [{h.get('severity', 'MEDIUM')}]: {h['finding']}")
                 print(f"{'':16}  fix: {h['fix']}")
     why = "low-severity warnings only" if (a.mode or core.DECISION) == "evidence" and not a.strict else "high score, no line evidence"
     extra = f", {summary['review']} more to review ({why})" if summary["review"] else ""
-    print(f"\nRESULT: {summary['status']}  ({summary['flagged']} of {len(results)} files flagged{extra})")
+    syn = f"; {summary['syntax_errors']} syntax error(s) - fix these first, the code does not compile" if summary.get("syntax_errors") else ""
+    if summary.get("compile_errors"):
+        syn += f"; {summary['compile_errors']} compile error(s) found by javac"
+    print(f"\nRESULT: {summary['status']}  ({summary['flagged']} of {len(results)} files flagged{extra}{syn})")
 
     json.dump(summary, open(a.report + ".json", "w"), indent=2)
     with open(a.report + ".md", "w") as md:
-        md.write(f"# Security scan: {summary['status']}\n\nModel: {summary['model']} | threshold {a.threshold} | {summary['flagged']} of {len(results)} files flagged | {summary['review']} to review\n\n")
+        md.write(f"# Security scan: {summary['status']}\n\nModel: {summary['model']} | threshold {a.threshold} | {summary['flagged']} of {len(results)} files flagged | {summary['review']} to review"
+                 + (f" | **{summary['syntax_errors']} syntax error(s)**" if summary.get("syntax_errors") else "") + "\n\n")
         md.write("| Risk | Level | File | What the file contains |\n|---|---|---|---|\n")
         for x in results:
             md.write(f"| {x['risk']:.3f} | {x['level']} | {x['file']} | {', '.join(x['signals']) or '-'} |\n")

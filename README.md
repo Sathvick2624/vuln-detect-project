@@ -5,6 +5,13 @@ Ch. Sathvick (23ME1A0512) · Mentor: Mrs. P. Anusha, Assistant Professor · Rama
 A scanner that reads Java source files, follows untrusted input through the code with a real Java parser,
 points at the risky line with a suggested fix, gives each file a machine-learning risk score (0–1), and returns
 an exit code so a CI/CD pipeline (GitHub Actions) can block unsafe code automatically.
+With `--sarif scan_report.sarif` it also writes SARIF 2.1.0, the standard format GitHub uses to show security findings
+in the Security > Code scanning tab and on the changed lines of pull requests.
+
+**Version 5 (31 Dec 2026)** turns the web version into a complete online tool (live demo: see `DEPLOY.md`):
+**error check before scanning** (syntax + the real Java compiler), **scan a GitHub repository by link**, a **dashboard**
+with charts, a **code view** with the risky lines highlighted, a **fix preview** (before / after) with a downloadable
+fixed file, and **reports** as PDF, JSON, SARIF and Markdown. See "Version 5" below.
 
 **Version 4 (29 Dec 2026)** adds a parser-based detector (`javaflow.py`) and was measured on real-world programs:
 see "Real-world results" below.
@@ -15,14 +22,22 @@ see "Real-world results" below.
 |---|---|
 | `features.py` | Cleans a Java file and turns it into numbers: 48 pattern features, 3 size features, 6 data-flow features (TF-IDF is added in the model) |
 | `dataflow.py` | Light data-flow (taint) analysis: does user input really reach a risky call, or is it replaced by a constant / sanitiser on the way? |
+| `syntax.py` | Syntax check (tree-sitter): reports missing `;`, `)`, `}`, unclosed strings and other syntax errors with line numbers |
 | `javaflow.py` | **Detector v4**: parses Java (tree-sitter), follows user input across methods and files to 15+ kinds of risky calls, checks crypto / TLS / XML / secrets; gives line, severity, CWE and fix |
 | `findings.py` | Connects the detector to the scanner (falls back to the older pattern rules if the parser is missing) |
 | `extract_features.py` | Builds the feature table `out/features.csv` and `out/summary.json` |
 | `train_models.py` | Trains and compares 4 models, picks the best, chooses the fail threshold, saves `out/model.joblib` and `out/metrics.json` |
 | `scanner_core.py` | Scoring logic shared by the command-line scanner and the web version |
 | `devsecops_scan.py` | **The scanner** (command line / CI/CD) |
-| `.github/workflows/security-scan.yml` | GitHub Actions workflow: scans changed Java files on every push / pull request |
-| `webapp.py`, `templates/` , `test_webapp.py` | Optional web version (upload or paste code) and its tests |
+| `.github/workflows/security-scan.yml` | GitHub Actions workflow: scans changed Java files on every push / pull request, fails the check on HIGH/MEDIUM findings, shows findings in the Security tab (SARIF) and comments the report on pull requests |
+| `webapp.py`, `templates/`, `static/` | **Web app (v5)**: paste / upload / GitHub link, dashboard, code view, fix preview, reports; JSON API |
+| `compilecheck.py` | Step 1 error check with the Java compiler (javac): undefined names, wrong types, missing methods; missing libraries are kept apart as notes |
+| `autofix.py` | Fix preview: before / after for every finding; applies the safe automatic fixes and returns the fixed file |
+| `github_fetch.py` | Downloads a public GitHub repository (or a folder of it) in memory and keeps its .java files |
+| `reports.py` | PDF, JSON, SARIF and Markdown reports of a scan |
+| `test_webapp.py` | 38 tests of the web app (GitHub is replaced by a local stand-in, so no internet is needed) |
+| `Dockerfile`, `render.yaml`, `requirements-web.txt`, `DEPLOY.md` | Deployment: free hosting on Render (step-by-step guide in `DEPLOY.md`) |
+| `samples/` | Small examples: vulnerable and safe servlets, a file with syntax errors, a file with compile errors |
 | `demo_heldout/` | 10 test files the model never saw during training (4 vulnerable, 6 safe) |
 | `demo_fixed/` | The 4 vulnerable demo files with the suggested fixes applied (they pass) – see `REAL_WORLD_TEST.md` |
 | `REAL_WORLD_TEST.md` | How to show fixed files and scan real programs yourself |
@@ -33,9 +48,13 @@ see "Real-world results" below.
 
 ```
 pip install -r requirements.txt
-python devsecops_scan.py demo_heldout                 # scan the 10 demo files
+python webapp.py                                      # web app: open http://127.0.0.1:5000
+python devsecops_scan.py demo_heldout                 # command line: scan the 10 demo files
 python devsecops_scan.py path\to\any\java\folder      # scan any Java project
+python devsecops_scan.py samples --compile            # also compile with javac first (needs a JDK)
+python test_webapp.py                                 # 38 tests of the web app
 ```
+The compiler check needs a JDK (`javac`); without one, only the syntax is checked. The online version has it built in.
 
 Retrain from scratch (needs the OWASP Benchmark v1.2 folder `BenchmarkJava`):
 
@@ -47,6 +66,11 @@ set USE_DATAFLOW=0 & python train_models.py BenchmarkJava out_v1    # first vers
 
 ## How the scanner decides
 
+* **Syntax check first** (`syntax.py`): every file is parsed with tree-sitter; missing `;` / `)` / `}`, unclosed strings,
+  misspelled keywords and stray characters are reported with their line number (severity ERROR). A file with a syntax
+  error fails, because it would not compile. Tested on 3,899 real, compiling Java files from 12 projects: 0 false syntax
+  errors. It checks syntax only; type errors and undefined names still need `javac`. Example: `samples/SyntaxError.java`.
+
 * **Findings** from the parser-based detector, each with a line, severity (HIGH / MEDIUM / LOW), CWE number and fix.
   Types: SQL / JPA injection, OS command, path traversal (incl. zip slip), XSS, LDAP, XPath, SSRF, open redirect,
   SpEL/OGNL expression injection, unsafe deserialization (Java, XStream, SnakeYAML, Jackson default typing),
@@ -57,6 +81,46 @@ set USE_DATAFLOW=0 & python train_models.py BenchmarkJava out_v1    # first vers
   no finding is listed as "review" and does not fail the build. `--mode score+evidence` also requires score ≥ 0.5;
   `--strict` fails on the score alone (version 1 behaviour).
 * **Exit code:** 0 = pass, 1 = fail, 2 = error. Reports: `scan_report.json` and `scan_report.md`.
+
+## Version 5: the online web app
+
+The scan runs in four steps, shown on the page:
+
+1. **Error check.** Syntax (tree-sitter) and then the real Java compiler (`javac`). It finds what syntax alone cannot:
+   undefined variables, wrong types, calling a method that does not exist, a wrong `throws` on an overriding method.
+   Libraries that were not uploaded (Spring, servlets, ...) make javac complain about every class from them; those
+   messages are kept apart as "library not available" notes, so they never count as mistakes. The server includes the
+   servlet API, so servlet code is checked completely. javac only compiles: no uploaded code is run.
+2. **Security scan** with the parser-based detector (unchanged results: 95.5% accuracy, 100% precision on the Benchmark).
+3. **ML risk score** per file.
+4. **Dashboard and fixes.** Charts by severity, type and risk; a code view with the risky lines marked; for every finding
+   the code **before** and **after** the fix. Safe fixes are applied automatically and the fixed file is scanned and
+   compiled again on request, then downloaded. Reports: PDF, JSON, SARIF, Markdown.
+
+| Automatic fix | What it changes |
+|---|---|
+| SQL injection | Joined SQL text becomes a `PreparedStatement` with `?` placeholders and `setObject(...)` |
+| XSS | Only the user's part of the output is escaped (`escapeHtml(...)`; OWASP Encoder's `Encode.forHtml` in real projects) |
+| Path traversal | Only the user's part of the path is reduced to a bare file name (`safeFileName(...)`) |
+| Weak hash / randomness | `"MD5"`/`"SHA-1"` becomes `"SHA-256"`; `Random`/`Math.random()` becomes `SecureRandom` |
+| Hard-coded secret | The value is read from an environment variable |
+| Insecure cookie / regex input | `setSecure(true)`; `Pattern.quote(...)` |
+
+Ciphers, OS commands, XML parsers, deserialization, LDAP, XPath, SSRF and redirects get a suggested fix marked **manual**,
+because they change keys, design or behaviour and need a person.
+
+**Measured** (scripts and results in `realworld/`):
+
+| Test | Result |
+|---|---|
+| Automatic fixes on all 1,319 OWASP Benchmark files with findings | 761 fixes applied; **761 / 761 findings gone** after rescanning; **0** files broken |
+| Original vs fixed files compiled with javac (696 files) | **0** compile errors added by the fixes |
+| Compiler check on real projects that compile (WebGoat 468 files, Gson 214 files) | **0** false compile errors |
+| Detector results on all 2,740 Benchmark files before / after the v5 changes | identical |
+| Web app tests (`test_webapp.py`) | **38 / 38** |
+
+On the Benchmark, SQL fixes stay manual: its code gets the database connection from a helper class, so the automatic
+rewrite cannot know the connection's name. On ordinary JDBC code (the samples) the SQL fix is automatic and compiles.
 
 ## Results (OWASP Benchmark v1.2, 2,740 Java files, 11 vulnerability types)
 
@@ -116,7 +180,7 @@ and the ML score is used only to rank files for review. Details: `realworld/real
   is unique in the project, and frameworks that wire code together by configuration are not modelled.
 * Validation done in separate helper functions or lambdas is not understood (see above).
 * The ML model is trained on synthetic Benchmark code; its score alone is unreliable on real projects.
-* The GitHub Actions workflow was tested locally with simulated commits, not on GitHub.
+* The GitHub Actions workflow has been run on GitHub (red X on vulnerable code, green tick on the fixed version). The Security-tab and pull-request-comment steps (v4.1) were checked with actionlint, the SARIF output against the official SARIF 2.1.0 schema, and the scan step with simulated commits.
 
 ## Note on model.joblib
 `out/model.joblib` was saved with scikit-learn 1.10.0 (pandas 3.1.2, numpy 2.5.5); the parser needs tree-sitter 0.27.0

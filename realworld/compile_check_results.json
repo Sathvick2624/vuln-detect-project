@@ -1,0 +1,19 @@
+{
+ "projects": {
+  "WebGoat (src/main)": {
+   "files": 468,
+   "false_compile_errors": 0
+  },
+  "Gson (main + tests)": {
+   "files": 214,
+   "false_compile_errors": 0
+  }
+ },
+ "total_files": 682,
+ "false_compile_errors": 0,
+ "autofix_compile_check": {
+  "benchmark_files_with_auto_fixes": 696,
+  "real_compile_errors_original": 0,
+  "real_compile_errors_after_fixes": 0
+ }
+}

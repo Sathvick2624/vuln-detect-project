@@ -1,7 +1,3 @@
-pandas
-scikit-learn
-joblib
+# Everything for running locally: web app, command-line scanner, training and charts.
+-r requirements-web.txt
 matplotlib
-flask
-tree-sitter
-tree-sitter-java
